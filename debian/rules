@@ -12,6 +12,7 @@ export DEB_BUILD_MAINT_OPTIONS=hardening=+all
 export DEB_CFLAGS_MAINT_APPEND=-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers
 
 ROOT := $(CURDIR)/debian/screen
+ROOT_UDEB := $(CURDIR)/debian/screen-udeb
 # statically define this... sucko
 TTYGROUP := 5
 
@@ -19,11 +20,12 @@ TTYGROUP := 5
 	dh $@ --parallel --with autoreconf
 
 override_dh_auto_clean:
-	test ! -s doc/Makefile || $(MAKE) -C doc realclean
-	test ! -s Makefile || ! grep -q clean Makefile || $(MAKE) realclean
+	test ! -s build/doc/Makefile  || (cd build; $(MAKE) -C doc realclean)
+	test ! -s build/Makefile      || (cd build;      ! grep -q clean Makefile || $(MAKE) realclean)
+	test ! -s build-udeb/Makefile || (cd build-udeb; ! grep -q clean Makefile || $(MAKE) realclean)
 
 override_dh_auto_configure:
-	dh_auto_configure -- \
+	dh_auto_configure --builddirectory build -- \
 		    --with-socket-dir=/var/run/screen \
 		    --enable-pam \
 		    --with-pty-mode=0620 \
@@ -33,25 +35,40 @@ override_dh_auto_configure:
 		    --enable-colors256 \
 		    --enable-telnet \
 		    --enable-use-locale
+	# to minimize to library dependency, udeb binary is without "--enable-pam"
+	dh_auto_configure --builddirectory build-udeb -- \
+		    --with-socket-dir=/var/run/screen \
+		    --with-pty-mode=0620 \
+		    --with-pty-group=${TTYGROUP} \
+		    --enable-rxvt_osc \
+		    --with-sys-screenrc=/etc/screenrc \
+		    --enable-colors256 \
+		    --enable-telnet \
+		    --enable-use-locale
 	# Assert the use of fifos instead of sockets
-	grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
+	(cd build;      grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h)
+	(cd build-udeb; grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h)
 
 override_dh_auto_build:
-	dh_auto_build
-	dh_auto_build -Ddoc
+	dh_auto_build --builddirectory build
+	dh_auto_build --builddirectory build -Ddoc
+	dh_auto_build --builddirectory build-udeb
 
 override_dh_auto_install:
 	# can't call the normal install target b/c it installs the info files
 	# and other crud
-	$(MAKE) prefix=$(ROOT)/usr SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin
+	(cd build;      $(MAKE) prefix=$(ROOT)/usr      SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin)
+	(cd build-udeb; $(MAKE) prefix=$(ROOT_UDEB)/usr SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin)
 	# hack around the fact that the install target makes screen a symlink to screen-$$(VERSION)
-	rm -f $(ROOT)/usr/bin/screen
-	mv -f $(ROOT)/usr/bin/screen* $(ROOT)/usr/bin/screen
+	rm -f      $(ROOT)/usr/bin/screen  $(ROOT_UDEB)/usr/bin/screen
+	mv -f      $(ROOT)/usr/bin/screen*      $(ROOT)/usr/bin/screen
+	mv -f $(ROOT_UDEB)/usr/bin/screen* $(ROOT_UDEB)/usr/bin/screen
 	# make it setgid utmp
-	chown root:utmp $(ROOT)/usr/bin/screen
-	chmod 2755 $(ROOT)/usr/bin/screen
+	chown root:utmp $(ROOT)/usr/bin/screen $(ROOT_UDEB)/usr/bin/screen
+	chmod 2755      $(ROOT)/usr/bin/screen $(ROOT_UDEB)/usr/bin/screen
 	# Fix package-contains-info-dir-file, remove /usr/share/info/dir.gz
 	rm -f $(ROOT)/usr/share/info/dir*
+	rm -rf $(ROOT_UDEB)/usr/share/info $(ROOT_UDEB)/usr/share/man
 
 override_dh_installinit:
 	dh_installinit --no-start --init-script='screen-cleanup'

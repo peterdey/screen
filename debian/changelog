@@ -18,6 +18,12 @@ screen (4.3.1-3) UNRELEASED; urgency=medium
     "Priority: standard" package, which is unwanted. (Closes: #819781)
   * Add patch to fix some recent typo findings by Lintian.
 
+  [ Roger Shimizu ]
+  * Add udeb (debian-install) support.
+    Thanks to Laurent Bigonville and Sven Joachim for providing ideas
+    on build screen-udeb with less dependency.
+    See discussion in #819358 and #819397.
+
  -- Axel Beckert <abe@debian.org>  Thu, 03 Sep 2015 14:29:29 +0200
 
 screen (4.3.1-2) unstable; urgency=high
