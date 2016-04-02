@@ -8,6 +8,8 @@
 # Uncomment me to turn on debugging
 #export DH_VERBOSE=1
 
+export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+
 ROOT := $(CURDIR)/debian/screen
 # statically define this... sucko
 TTYGROUP := 5
