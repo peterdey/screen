@@ -13,7 +13,12 @@ Build-Conflicts:
 # FTBFS otherwise (#684386, #819792)
                  libelf-dev,
 # Only causes unintended dependencies (#819789)
-                 libncurses5-dev
+                 libncurses5-dev,
+# Enforce building without libutempter (#819781). Adding another
+# build-dependency would hinder udeb support as well as add a
+# "Priority: optional" build-dependency to a "Priority: standard"
+# package, which is unwanted.  (#819781)
+                 libutempter-dev
 Homepage: http://savannah.gnu.org/projects/screen
 Vcs-Git: https://anonscm.debian.org/git/collab-maint/screen.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/screen.git

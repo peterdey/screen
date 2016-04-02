@@ -12,6 +12,10 @@ screen (4.3.1-3) UNRELEASED; urgency=medium
     dh_auto_build invocations manually.
   * Switch Vcs-Git header from git:// to https://.
   * Reorder alternatives in Suggests by popularity.
+  * Build-Conflict with libutempter-dev to ensure consistent builds and
+    not add further build-dependencies. This would hinder future udeb
+    support as well as add a "Priority: optional" build-dependency to a
+    "Priority: standard" package, which is unwanted. (Closes: #819781)
 
  -- Axel Beckert <abe@debian.org>  Thu, 03 Sep 2015 14:29:29 +0200
 
