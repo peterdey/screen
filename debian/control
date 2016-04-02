@@ -23,7 +23,7 @@ Package: screen
 Architecture: any
 Depends: ${misc:Depends},
          ${shlibs:Depends}
-Suggests: iselect (>= 1.4.0-1) | screenie | byobu,
+Suggests: byobu | screenie | iselect (>= 1.4.0-1),
           ncurses-term
 Description: terminal multiplexer with VT100/ANSI terminal emulation
  GNU Screen is a terminal multiplexer that runs several separate "screens" on
