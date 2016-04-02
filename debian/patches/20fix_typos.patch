@@ -1,0 +1,50 @@
+Description: Fix some typos found by Lintian
+Author: Axel Beckert <abe@debian.org>
+Forwarded: no
+
+Index: screen/acls.c
+===================================================================
+--- screen.orig/acls.c	2015-06-09 13:18:52.837716674 +0200
++++ screen/acls.c	2016-04-02 15:51:00.413062035 +0200
+@@ -578,7 +578,7 @@
+     }
+   
+   debug2("syslog(LOG_NOTICE, \"screen %s: \"su %s\" ", SockPath, name);
+-  debug2("%s for \"%s\"\n", sorry ? "failed" : "succeded", (*up)->u_name);
++  debug2("%s for \"%s\"\n", sorry ? "failed" : "succeeded", (*up)->u_name);
+ #ifndef NOSYSLOG
+ # ifdef BSD_42
+   openlog("screen", LOG_PID);
+@@ -586,7 +586,7 @@
+   openlog("screen", LOG_PID, LOG_AUTH);
+ # endif /* BSD_42 */
+   syslog(LOG_NOTICE, "%s: \"su %s\" %s for \"%s\"", SockPath, name, 
+-         sorry ? "failed" : "succeded", (*up)->u_name);
++         sorry ? "failed" : "succeeded", (*up)->u_name);
+   closelog();
+ #else
+   debug("NOT LOGGED.\n");
+Index: screen/doc/screen.1
+===================================================================
+--- screen.orig/doc/screen.1	2016-04-02 15:48:14.533432920 +0200
++++ screen/doc/screen.1	2016-04-02 15:51:36.992980498 +0200
+@@ -376,7 +376,7 @@
+ .TP 5
+ .BI "\-T " term
+ Set the $TERM environment varible using the spcified term as
+-opposed to the defualt setting of \fBscreen\fP.
++opposed to the default setting of \fBscreen\fP.
+ .TP 5
+ .B \-U
+ Run screen in UTF-8 mode. This option tells screen that your terminal
+@@ -1354,8 +1354,8 @@
+ \fBB\fP, \fBE\fP move the cursor WORD by WORD (as in vi).
+ .br 
+ .ti -2n
+-.\"\fBf\fP,\fBt\fP, \fBF\fP, \fBT\fP move the cursor forward/backward to the next occurence of the target.
+-\fBf/F\fP, \fBt/T\fP move the cursor forward/backward to the next occurence of the target. (eg, '3fy' will 
++.\"\fBf\fP,\fBt\fP, \fBF\fP, \fBT\fP move the cursor forward/backward to the next occurrence of the target.
++\fBf/F\fP, \fBt/T\fP move the cursor forward/backward to the next occurrence of the target. (eg, '3fy' will 
+ move the cursor to the 3rd 'y' to the right.)
+ .br
+ .ti -2n
