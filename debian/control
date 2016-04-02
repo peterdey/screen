@@ -9,7 +9,7 @@ Build-Depends: debhelper (>= 9.20130504~),
                libncursesw5-dev,
                libpam0g-dev,
                texinfo
-Build-Conflicts: libelf-dev [!linux-any]
+Build-Conflicts: libelf-dev
 Homepage: http://savannah.gnu.org/projects/screen
 Vcs-Git: git://anonscm.debian.org/collab-maint/screen.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/screen.git
