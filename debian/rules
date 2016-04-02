@@ -9,6 +9,7 @@
 #export DH_VERBOSE=1
 
 export DEB_BUILD_MAINT_OPTIONS=hardening=+all
+export DEB_CFLAGS_MAINT_APPEND=-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers
 
 ROOT := $(CURDIR)/debian/screen
 # statically define this... sucko
@@ -36,8 +37,8 @@ override_dh_auto_configure:
 	grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
 
 override_dh_auto_build:
-	dh_auto_build       -- CFLAGS+='-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers'
-	dh_auto_build -Ddoc -- CFLAGS+='-Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers'
+	dh_auto_build
+	dh_auto_build -Ddoc
 
 override_dh_auto_install:
 	# can't call the normal install target b/c it installs the info files
