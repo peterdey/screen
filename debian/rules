@@ -20,9 +20,7 @@ TTYGROUP := 5
 	dh $@ --parallel --with autoreconf
 
 override_dh_auto_clean:
-	test ! -s build/doc/Makefile  || (cd build; $(MAKE) -C doc realclean)
-	test ! -s build/Makefile      || (cd build;      ! grep -q clean Makefile || $(MAKE) realclean)
-	test ! -s build-udeb/Makefile || (cd build-udeb; ! grep -q clean Makefile || $(MAKE) realclean)
+	rm -rf build build-udeb
 
 override_dh_auto_configure:
 	dh_auto_configure --builddirectory build -- \
@@ -46,19 +44,19 @@ override_dh_auto_configure:
 		    --enable-telnet \
 		    --enable-use-locale
 	# Assert the use of fifos instead of sockets
-	(cd build;      grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h)
-	(cd build-udeb; grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h)
+	cd build;      grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
+	cd build-udeb; grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
 
 override_dh_auto_build:
 	dh_auto_build --builddirectory build
-	dh_auto_build --builddirectory build -Ddoc
 	dh_auto_build --builddirectory build-udeb
+	dh_auto_build --sourcedirectory build/doc
 
 override_dh_auto_install:
 	# can't call the normal install target b/c it installs the info files
 	# and other crud
-	(cd build;      $(MAKE) prefix=$(ROOT)/usr      SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin)
-	(cd build-udeb; $(MAKE) prefix=$(ROOT_UDEB)/usr SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin)
+	cd build;      $(MAKE) prefix=$(ROOT)/usr      SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin
+	cd build-udeb; $(MAKE) prefix=$(ROOT_UDEB)/usr SCREENENCODINGS='$$(prefix)/share/screen/utf8encodings' installdirs install_bin
 	# hack around the fact that the install target makes screen a symlink to screen-$$(VERSION)
 	rm -f      $(ROOT)/usr/bin/screen  $(ROOT_UDEB)/usr/bin/screen
 	mv -f      $(ROOT)/usr/bin/screen*      $(ROOT)/usr/bin/screen
