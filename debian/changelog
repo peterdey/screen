@@ -17,6 +17,9 @@ screen (4.3.1-3) UNRELEASED; urgency=medium
     support as well as add a "Priority: optional" build-dependency to a
     "Priority: standard" package, which is unwanted. (Closes: #819781)
   * Add patch to fix some recent typo findings by Lintian.
+  * Rename relevant files from debian/* to debian/screen.* to make clear
+    that they don't affect other binary packages built by this source
+    package.
 
   [ Roger Shimizu ]
   * Add udeb (debian-install) support.
