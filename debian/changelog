@@ -6,10 +6,10 @@ screen (4.3.1-4) UNRELEASED; urgency=medium
     package.
 
   [ Roger Shimizu ]
-  * Add udeb (debian-install) support.
-    Thanks to Laurent Bigonville and Sven Joachim for providing ideas
-    on build screen-udeb with less dependency.
-    See discussion in #819358 and #819397.
+  * Add udeb (debian-install) support and ship a udeb/screenrc to emulate
+    windows on common d-i. Thanks to Laurent Bigonville and Sven Joachim
+    for providing ideas on build screen-udeb with less dependency.  See
+    discussion in #819358 and #819397.
 
  -- Axel Beckert <abe@debian.org>  Wed, 13 Apr 2016 02:07:25 +0200
 
