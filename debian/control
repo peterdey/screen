@@ -12,8 +12,6 @@ Build-Depends: debhelper (>= 9.20130504~),
 Build-Conflicts:
 # FTBFS otherwise (#684386, #819792)
                  libelf-dev,
-# Only causes unintended dependencies (#819789)
-                 libncurses5-dev,
 # Enforce building without libutempter (#819781). Adding another
 # build-dependency would hinder udeb support as well as add a
 # "Priority: optional" build-dependency to a "Priority: standard"
