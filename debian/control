@@ -2,7 +2,7 @@ Source: screen
 Section: misc
 Priority: standard
 Maintainer: Axel Beckert <abe@debian.org>
-Standards-Version: 3.9.7
+Standards-Version: 3.9.8
 Build-Depends: debhelper (>= 9.20130504~),
                dh-autoreconf,
                dpkg-dev (>= 1.16.1~),
@@ -12,14 +12,12 @@ Build-Depends: debhelper (>= 9.20130504~),
 Build-Conflicts:
 # FTBFS otherwise (#684386, #819792)
                  libelf-dev,
-# Only causes unintended dependencies (#819789)
-                 libncurses5-dev,
 # Enforce building without libutempter (#819781). Adding another
 # build-dependency would hinder udeb support as well as add a
 # "Priority: optional" build-dependency to a "Priority: standard"
 # package, which is unwanted.  (#819781)
                  libutempter-dev
-Homepage: http://savannah.gnu.org/projects/screen
+Homepage: https://savannah.gnu.org/projects/screen
 Vcs-Git: https://anonscm.debian.org/git/collab-maint/screen.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/screen.git
 Testsuite: autopkgtest
