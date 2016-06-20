@@ -1,4 +1,4 @@
-screen (4.3.1-4) UNRELEASED; urgency=medium
+screen (4.4.0-2) UNRELEASED; urgency=medium
 
   [ Axel Beckert ]
   * Rename relevant files from debian/* to debian/screen.* to make clear
@@ -13,6 +13,19 @@ screen (4.3.1-4) UNRELEASED; urgency=medium
     #819397. (Closes: #819988)
 
  -- Axel Beckert <abe@debian.org>  Wed, 13 Apr 2016 02:07:25 +0200
+
+screen (4.4.0-1) unstable; urgency=low
+
+  * New upstream release
+    + Refresh patches where needed.
+    + Update 60-screen-4.2.1-debian4.1.0-compatibility.patch to keep
+      Debian's MSG_VERSION on 2.
+    + Drop 61denial-of-service-stack-overflow-fix.patch (applied upstream)
+    + Drop no more needed configure-generated-file-in-source lintian
+      overrides and hence the whole debian/source/lintian-overrides file.
+  * Change some URLs from http:// to https:// as suggested by DUCK.
+
+ -- Axel Beckert <abe@debian.org>  Mon, 20 Jun 2016 03:44:52 +0200
 
 screen (4.3.1-3) unstable; urgency=medium
 
