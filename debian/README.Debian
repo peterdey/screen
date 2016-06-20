@@ -95,10 +95,9 @@ A: Firstly look for the same question in FAQ.gz. If the problem persists:
    There have been reports of sshd instances blocking SIGWINCH (presumably
    restarted from aptitude and thus inheriting its signal mask) which therefore
    also prohibit remote screen sessions from ever seeing the signal. Have a
-   look at the old bugreport <http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=392302>
-   for means to determine whether you are affected. (You might have to restart
-   sshd with a crontab entry or similar magic if ssh is your only way to access
-   the box.)
+   look at the old bugreport <https://bugs.debian.org/392302> for means to
+   determine whether you are affected. (You might have to restart sshd with a
+   crontab entry or similar magic if ssh is your only way to access the box.)
 
 
 Q: Multiuser mode is not working - how can I enable it?

@@ -1,3 +1,9 @@
+screen (4.3.1-4) UNRELEASED; urgency=medium
+
+  * Change some URLs from http:// to https:// as suggested by DUCK.
+
+ -- Axel Beckert <abe@debian.org>  Mon, 20 Jun 2016 02:33:20 +0200
+
 screen (4.3.1-3) unstable; urgency=medium
 
   [ Axel Beckert ]
