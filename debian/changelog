@@ -1,16 +1,18 @@
 screen (4.4.0-2) UNRELEASED; urgency=medium
 
-  [ Axel Beckert ]
-  * Rename relevant files from debian/* to debian/screen.* to make clear
-    that they don't affect other binary packages built by this source
-    package.
-
   [ Roger Shimizu ]
   * Add udeb (debian-installer) support and ship a udeb/screenrc to
     emulate the console windows commonly found when running d-i. Thanks to
     Laurent Bigonville and Sven Joachim for providing ideas on building
     screen-udeb with less dependencies.  See discussion in #819358 and
     #819397. (Closes: #819988)
+
+  [ Axel Beckert ]
+  * Rename relevant files from debian/* to debian/screen.* to make clear
+    that they don't affect other binary packages built by this source
+    package.
+  * Raise build-dependency on libncursesw5-dev ≥ 6.0+20160319-2 so that
+    libtinfo5-udeb is available, too.
 
  -- Axel Beckert <abe@debian.org>  Wed, 13 Apr 2016 02:07:25 +0200
 
