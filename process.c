@@ -2615,6 +2615,7 @@ int key;
     case RC_LOGFILE:
       if (*args)
 	{
+	  char buf[1024];
 	  if (args[1] && !(strcmp(*args, "flush")))
 	    {
 	      log_flush = atoi(args[1]);
@@ -2622,7 +2623,12 @@ int key;
 		OutputMsg(0, "log flush timeout set to %ds\n", log_flush);
 	      break;
 	    }
-	  if (ParseSaveStr(act, &screenlogfile) || !msgok)
+	  if (ParseSaveStr(act, &screenlogfile))
+	    break;
+	  if (fore && fore->w_log)
+	    if (DoStartLog(fore, buf, sizeof(buf)))
+	      OutputMsg(0, "Error opening logfile \"%s\"", buf);
+	  if (!msgok)
 	    break;
 	}
       OutputMsg(0, "logfile is '%s'", screenlogfile);
@@ -2672,13 +2678,14 @@ int key;
       s = NULL;
       if (ParseSaveStr(act, &s))
 	break;
-      if (strlen(s) >= MAXTERMLEN)
+      if (strlen(s) > MAXTERMLEN)
 	{
 	  OutputMsg(0, "%s: term: argument too long ( < %d)", rc_name, MAXTERMLEN);
 	  free(s);
 	  break;
 	}
-      strcpy(screenterm, s);
+      strncpy(screenterm, s, MAXTERMLEN);
+      screenterm[MAXTERMLEN] = '\0';
       free(s);
       debug1("screenterm set to %s\n", screenterm);
       MakeTermcap((display == 0));
@@ -5693,7 +5700,7 @@ ShowWindowsX(str)
 char *str;
 {
 	int i;
-	debug1("ShowWindowsX: string [%s]", string);
+	debug1("ShowWindowsX: string [%s]", str);
 	for (i = 0; i < maxwin ; i++) {
 		if (!wtab[i])
 			continue;
