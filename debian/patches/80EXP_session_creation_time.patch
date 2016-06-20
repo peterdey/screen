@@ -10,10 +10,8 @@ Description: Add lookup code for the creation time of each session.
    arbitrary one
 Bug-Debian: https://bugs.debian.org/206572
 
-Index: screen/doc/screen.1
-===================================================================
---- screen.orig/doc/screen.1	2015-06-13 23:42:53.880369351 +0200
-+++ screen/doc/screen.1	2015-06-13 23:42:53.876369371 +0200
+--- a/doc/screen.1
++++ b/doc/screen.1
 @@ -244,7 +244,7 @@
  .IR screen ,
  but prints a list of
@@ -41,10 +39,8 @@ Index: screen/doc/screen.1
  .TP 5
  .BI "\-s " program 
  sets the default shell to the program specified, instead of the value
-Index: screen/doc/screen.texinfo
-===================================================================
---- screen.orig/doc/screen.texinfo	2015-06-13 23:42:53.880369351 +0200
-+++ screen/doc/screen.texinfo	2015-06-13 23:42:53.876369371 +0200
+--- a/doc/screen.texinfo
++++ b/doc/screen.texinfo
 @@ -320,7 +320,8 @@
  @itemx -list [@var{match}]
  Do not start @code{screen}, but instead print a list of session
@@ -73,10 +69,8 @@ Index: screen/doc/screen.texinfo
  
  @item -s @var{program}
  Set the default shell to be @var{program}.  By default, @code{screen}
-Index: screen/extern.h
-===================================================================
---- screen.orig/extern.h	2015-06-13 23:42:53.880369351 +0200
-+++ screen/extern.h	2015-06-13 23:42:53.876369371 +0200
+--- a/extern.h
++++ b/extern.h
 @@ -390,6 +390,8 @@
  #else
  extern int   xsnprintf __P(());
@@ -86,10 +80,8 @@ Index: screen/extern.h
  
  
  /* acl.c */
-Index: screen/misc.c
-===================================================================
---- screen.orig/misc.c	2015-06-13 23:42:53.880369351 +0200
-+++ screen/misc.c	2015-06-13 23:42:53.876369371 +0200
+--- a/misc.c
++++ b/misc.c
 @@ -29,6 +29,7 @@
  #include <sys/types.h>
  #include <sys/stat.h>	/* mkdir() declaration */
@@ -139,11 +131,9 @@ Index: screen/misc.c
 +  close(fd);
 +  return atol(uptimestr);
 +}
-Index: screen/socket.c
-===================================================================
---- screen.orig/socket.c	2015-06-13 23:42:53.880369351 +0200
-+++ screen/socket.c	2015-06-13 23:42:53.876369371 +0200
-@@ -128,16 +128,18 @@
+--- a/socket.c
++++ b/socket.c
+@@ -135,16 +135,18 @@
    int sdirlen;
    int  matchlen = 0;
    char *name, *n;
@@ -165,7 +155,7 @@ Index: screen/socket.c
  
    if (match)
      {
-@@ -164,7 +166,6 @@
+@@ -171,7 +173,6 @@
      Panic(errno, "Cannot opendir %s", SockPath);
  
    slist = 0;
@@ -173,7 +163,7 @@ Index: screen/socket.c
    while ((dp = readdir(dirp)))
      {
        int cmatch = 0;
-@@ -176,7 +177,7 @@
+@@ -183,7 +184,7 @@
  	{
  	  n = name;
  	  /* if we don't want to match digits. Skip them */
@@ -182,7 +172,7 @@ Index: screen/socket.c
  	    {
  	      while (*n >= '0' && *n <= '9')
  		n++;
-@@ -258,12 +259,24 @@
+@@ -265,12 +266,24 @@
        debug("  store it.\n");
        if ((sent = (struct sent *)malloc(sizeof(struct sent))) == 0)
  	continue;
@@ -209,7 +199,7 @@ Index: screen/socket.c
        sockfd = MakeClientSocket(0);
  #ifdef USE_SETEUID
        /* MakeClientSocket sets ids back to eff */
-@@ -322,6 +335,7 @@
+@@ -329,6 +342,7 @@
  	  (!dflag && !rflag && !xflag))
  	{
  	  close(sockfd);
@@ -217,7 +207,7 @@ Index: screen/socket.c
  	  debug("  no!\n");
  	  npriv++;		/* a good socket that was not for us */
  	  continue;
-@@ -329,19 +343,8 @@
+@@ -336,19 +350,8 @@
        ngood++;
        if (cmatch)
  	nperfect++;
@@ -239,7 +229,7 @@ Index: screen/socket.c
      }
    (void)closedir(dirp);
    if (!lsflag && nperfect == 1)
-@@ -362,34 +365,42 @@
+@@ -369,34 +372,42 @@
  	}
        for (sent = slist; sent; sent = sent->next)
  	{
@@ -290,7 +280,7 @@ Index: screen/socket.c
  	      break;
  	    }
  	}
-@@ -402,13 +413,37 @@
+@@ -409,13 +420,37 @@
        else
          Msg(0, m, ndead > 1 ? "s" : "", ndead > 1 ? "" : "es");	/* other args for nethack */
      }

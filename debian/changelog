@@ -1,5 +1,12 @@
-screen (4.3.1-4) UNRELEASED; urgency=medium
+screen (4.4.0-1) UNRELEASED; urgency=medium
 
+  * New upstream release
+    + Refresh patches where needed.
+    + Update 60-screen-4.2.1-debian4.1.0-compatibility.patch to keep
+      Debian's MSG_VERSION on 2.
+    + Drop 61denial-of-service-stack-overflow-fix.patch (applied upstream)
+    + Drop no more needed configure-generated-file-in-source lintian
+      overrides and hence the whole debian/source/lintian-overrides file.
   * Change some URLs from http:// to https:// as suggested by DUCK.
 
  -- Axel Beckert <abe@debian.org>  Mon, 20 Jun 2016 02:33:20 +0200

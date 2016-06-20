@@ -2,10 +2,8 @@ Author: Jan Christoph Nordholz <hesso@pool.math.tu-berlin.de>
 Description: Fix the references to configuration and pipe paths to match the locations Debian uses.
 Forwarded: not-needed
 
-Index: screen/doc/screen.1
-===================================================================
---- screen.orig/doc/screen.1	2015-06-13 23:32:52.641346051 +0200
-+++ screen/doc/screen.1	2015-06-13 23:32:52.637346051 +0200
+--- a/doc/screen.1
++++ b/doc/screen.1
 @@ -103,7 +103,7 @@
  the invoking shell to the application (emacs in this case), because it is
  forked from the parent screen process, not from the invoking shell.
@@ -78,7 +76,7 @@ Index: screen/doc/screen.1
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5051,9 +5051,9 @@
+@@ -5044,9 +5044,9 @@
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.
@@ -90,10 +88,8 @@ Index: screen/doc/screen.1
  .I screen
  is killed with SIGKILL.
  This will cause some programs (like "w" or "rwho")
-Index: screen/doc/screen.texinfo
-===================================================================
---- screen.orig/doc/screen.texinfo	2015-06-13 23:32:52.641346051 +0200
-+++ screen/doc/screen.texinfo	2015-06-13 23:32:52.637346051 +0200
+--- a/doc/screen.texinfo
++++ b/doc/screen.texinfo
 @@ -184,7 +184,7 @@
  the invoking shell to the application (emacs in this case), because it is
  forked from the parent screen process, not from the invoking shell.

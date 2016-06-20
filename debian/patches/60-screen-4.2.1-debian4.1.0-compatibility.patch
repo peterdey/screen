@@ -11,11 +11,9 @@ Description: Patch to make 4.2.1 compatible with Debian's 4.1.0 and
 Author: Axel Beckert <abe@debian.org>
 Forwarded: no
 
-Index: screen/os.h
-===================================================================
---- screen.orig/os.h	2015-06-13 23:36:01.569328035 +0200
-+++ screen/os.h	2015-06-13 23:36:01.565328035 +0200
-@@ -525,6 +525,6 @@
+--- a/os.h
++++ b/os.h
+@@ -524,6 +524,6 @@
  /* Changing those you won't be able to attach to your old sessions
   * when changing those values in official tree don't forget to bump
   * MSG_VERSION */
@@ -24,24 +22,22 @@ Index: screen/os.h
 +#define MAXTERMLEN	40
 +#define MAXLOGINLEN	50
  
-Index: screen/screen.h
-===================================================================
---- screen.orig/screen.h	2015-06-13 23:36:01.569328035 +0200
-+++ screen/screen.h	2015-06-13 23:36:01.565328035 +0200
-@@ -185,7 +185,7 @@
-  * 3:	screen version 4.2.0		(was incorrectly originally. Patched here)
+--- a/screen.h
++++ b/screen.h
+@@ -186,7 +186,7 @@
   * 4:	screen version 4.2.1		(bumped once again due to changed terminal and login length)
+  * 5: 	screen version 4.4.0		(fix screenterm size)
   */
--#define MSG_VERSION	4
+-#define MSG_VERSION	5
 +#define MSG_VERSION	2
  
  #define MSG_REVISION	(('m'<<24) | ('s'<<16) | ('g'<<8) | MSG_VERSION)
  struct msg
-@@ -204,7 +204,7 @@
+@@ -205,7 +205,7 @@
  	  int nargs;
  	  char line[MAXPATHLEN];
  	  char dir[MAXPATHLEN];
--	  char screenterm[MAXTERMLEN];	/* is screen really "screen" ? */
+-	  char screenterm[MAXTERMLEN + 1];	/* is screen really "screen" ? */
 +	  char screenterm[20];	/* is screen really "screen" ? */
  	}
        create;
