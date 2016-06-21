@@ -1,9 +1,9 @@
-screen (4.4.0-3) UNRELEASED; urgency=low
+screen (4.4.0-3) unstable; urgency=low
 
-  * Add patch to set PATH_MAX to 4096 if undefined. Hopefully fixes
-    FTBFS on GNU/Hurd.
+  * Add patch to set PATH_MAX to 4096 if undefined. Should fix
+    FTBFS on GNU/Hurd since 4.4.0-1.
 
- -- Axel Beckert <abe@debian.org>  Tue, 21 Jun 2016 21:13:23 +0200
+ -- Axel Beckert <abe@debian.org>  Tue, 21 Jun 2016 22:24:05 +0200
 
 screen (4.4.0-2) unstable; urgency=low
 
