@@ -1,0 +1,20 @@
+Description: Set PATH_MAX to 4096 if undefined
+ Fixes FTBFS since 4.4.0 on GNU/Hurd
+Author: Axel Beckert <abe@debian.org>
+
+--- a/tty.sh
++++ b/tty.sh
+@@ -1501,6 +1501,13 @@
+   return 0;
+ }
+ 
++/*
++ * Define PATH_MAX to 4096 if it's not defined, like on GNU/Hurd
++ */
++
++#ifndef PATH_MAX
++#define PATH_MAX 4096
++#endif
+ 
+ int
+ CheckTtyname (tty)
