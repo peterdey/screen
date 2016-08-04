@@ -4,6 +4,10 @@ screen (4.4.0-4) UNRELEASED; urgency=medium
   * Add patch to fix broken handling of "bind u digraph U+" (Closes:
     #831672)
 
+  [ Axel Beckert ]
+  * Cherry-pick upstream commit 1babc3f7 to fix crash with
+    bumpleft/bumpright on blank window.
+
  -- Axel Beckert <abe@debian.org>  Fri, 05 Aug 2016 00:47:48 +0200
 
 screen (4.4.0-3) unstable; urgency=low
