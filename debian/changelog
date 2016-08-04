@@ -1,3 +1,11 @@
+screen (4.4.0-4) UNRELEASED; urgency=medium
+
+  [ Jan C. Nordholz ]
+  * Add patch to fix broken handling of "bind u digraph U+" (Closes:
+    #831672)
+
+ -- Axel Beckert <abe@debian.org>  Fri, 05 Aug 2016 00:47:48 +0200
+
 screen (4.4.0-3) unstable; urgency=low
 
   * Add patch to set PATH_MAX to 4096 if undefined. Should fix
