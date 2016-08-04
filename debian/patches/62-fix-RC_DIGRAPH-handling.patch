@@ -2,6 +2,7 @@ Description: Fixes broken handling of "bind u digraph U+"
  This results in a SIGSEGV instead of prompting for the
  remainder. Also fixes an allocation inaccuracy I found while
  debugging this, even though that one looks innocuous.
+Bug: https://savannah.gnu.org/bugs/?48691
 Bug-Debian: https://bugs.debian.org/831672
 Author: Jan C. Nordholz <jnordholz@sec.t-labs.tu-berlin.de>
 
