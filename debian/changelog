@@ -7,6 +7,8 @@ screen (4.4.0-4) UNRELEASED; urgency=medium
   [ Axel Beckert ]
   * Cherry-pick upstream commit 1babc3f7 to fix crash with
     bumpleft/bumpright on blank window.
+  * debian/watch: Comment out Savannah download page. It's outdated and
+    uscan insists on having only "one main upstream tarballs" URL.
 
  -- Axel Beckert <abe@debian.org>  Fri, 05 Aug 2016 00:47:48 +0200
 
