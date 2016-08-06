@@ -11,9 +11,11 @@ Description: Patch to make 4.2.1 compatible with Debian's 4.1.0 and
 Author: Axel Beckert <abe@debian.org>
 Forwarded: no
 
---- a/os.h
-+++ b/os.h
-@@ -524,6 +524,6 @@
+Index: screen/os.h
+===================================================================
+--- screen.orig/os.h
++++ screen/os.h
+@@ -524,6 +524,6 @@ typedef struct fd_set { int fds_bits[1];
  /* Changing those you won't be able to attach to your old sessions
   * when changing those values in official tree don't forget to bump
   * MSG_VERSION */
@@ -22,9 +24,11 @@ Forwarded: no
 +#define MAXTERMLEN	40
 +#define MAXLOGINLEN	50
  
---- a/screen.h
-+++ b/screen.h
-@@ -186,7 +186,7 @@
+Index: screen/screen.h
+===================================================================
+--- screen.orig/screen.h
++++ screen/screen.h
+@@ -186,7 +186,7 @@ struct mode
   * 4:	screen version 4.2.1		(bumped once again due to changed terminal and login length)
   * 5: 	screen version 4.4.0		(fix screenterm size)
   */
@@ -33,7 +37,7 @@ Forwarded: no
  
  #define MSG_REVISION	(('m'<<24) | ('s'<<16) | ('g'<<8) | MSG_VERSION)
  struct msg
-@@ -205,7 +205,7 @@
+@@ -205,7 +205,7 @@ struct msg
  	  int nargs;
  	  char line[MAXPATHLEN];
  	  char dir[MAXPATHLEN];
@@ -42,3 +46,18 @@ Forwarded: no
  	}
        create;
        struct
+Index: screen/socket.c
+===================================================================
+--- screen.orig/socket.c
++++ screen/socket.c
+@@ -702,8 +702,8 @@ struct NewWindow *nwin;
+       return;
+     }
+   if (nwin->term != nwin_undef.term)
+-    strncpy(m.m.create.screenterm, nwin->term, MAXTERMLEN);
+-  m.m.create.screenterm[MAXTERMLEN] = '\0';
++    strncpy(m.m.create.screenterm, nwin->term, 20-1);
++  m.m.create.screenterm[20-1] = '\0';
+   m.protocol_revision = MSG_REVISION;
+   debug1("SendCreateMsg writing '%s'\n", m.m.create.line);
+   if (write(s, (char *) &m, sizeof m) != sizeof m)
