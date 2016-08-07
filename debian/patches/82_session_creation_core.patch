@@ -12,193 +12,150 @@ Description: Add lookup code for the creation time of each session.
  Patch 3/3: implementation of actual new feature
 Bug-Debian: https://bugs.debian.org/206572
 
---- a/socket.c
-+++ b/socket.c
-@@ -135,16 +135,18 @@
+Index: screen/socket.c
+===================================================================
+--- screen.orig/socket.c
++++ screen/socket.c
+@@ -135,16 +135,18 @@ char *match;
    int sdirlen;
    int  matchlen = 0;
    char *name, *n;
 -  int firsts = -1, sockfd;
 -  char *firstn = NULL;
-+  int sockfd = -1;
++  int sockfd;
    int nfound = 0, ngood = 0, ndead = 0, nwipe = 0, npriv = 0;
    int nperfect = 0;
-+  time_t sysboot = time(NULL) - GetUptime();
++  time_t time_sysboot = time(NULL) - GetUptime();
    struct sent
      {
        struct sent *next;
        int mode;
++      int fd;
        char *name;
 -    } *slist, **slisttail, *sent, *nsent;
-+      time_t created;
-+      int good;
-+    } *slist, **slisttail, *sent, *nsent, *schosen = NULL;
++      time_t time_created;
++    } *slist, **slisttail, *sent, *nsent, *schosen;
  
    if (match)
      {
-@@ -171,7 +173,6 @@
+@@ -170,7 +172,7 @@ char *match;
+   if ((dirp = opendir(SockPath)) == 0)
      Panic(errno, "Cannot opendir %s", SockPath);
  
-   slist = 0;
--  slisttail = &slist;
+-  slist = 0;
++  slist = schosen = NULL;
+   slisttail = &slist;
    while ((dp = readdir(dirp)))
      {
-       int cmatch = 0;
-@@ -183,7 +184,7 @@
- 	{
- 	  n = name;
- 	  /* if we don't want to match digits. Skip them */
--	  if ((*match <= '0' || *match > '9') && (*n > '0' && *n <= '9'))
-+	  if ((*match < '0' || *match > '9') && (*n >= '0' && *n <= '9'))
- 	    {
- 	      while (*n >= '0' && *n <= '9')
- 		n++;
-@@ -265,12 +266,24 @@
+@@ -265,13 +267,16 @@ char *match;
        debug("  store it.\n");
        if ((sent = (struct sent *)malloc(sizeof(struct sent))) == 0)
  	continue;
 -      sent->next = 0;
        sent->name = SaveStr(name);
        sent->mode = mode;
-+      sent->created = sysboot + SessionCreationTime(name);
-+      sent->good = 0;
-+
-+      for (slisttail = &slist; *slisttail; slisttail = &((*slisttail)->next))
-+	{
-+	  if ((*slisttail)->created < sent->created) break;
-+	}
-+
++      sent->time_created = time_sysboot + SessionCreationTime(name);
++      for (slisttail = &slist; *slisttail; slisttail = &((*slisttail)->next)) {
++        if ((*slisttail)->time_created < sent->time_created) break;
++      }
 +      sent->next = *slisttail;
        *slisttail = sent;
 -      slisttail = &sent->next;
        nfound++;
-+      if (sockfd >= 0)
-+	{
-+	  close(sockfd);
-+	  sockfd = -1;
-+	}
-       sockfd = MakeClientSocket(0);
+-      sockfd = MakeClientSocket(0);
++      sent->fd = sockfd = MakeClientSocket(0);
  #ifdef USE_SETEUID
        /* MakeClientSocket sets ids back to eff */
-@@ -329,6 +342,7 @@
- 	  (!dflag && !rflag && !xflag))
- 	{
- 	  close(sockfd);
-+	  sockfd = -1;
- 	  debug("  no!\n");
- 	  npriv++;		/* a good socket that was not for us */
- 	  continue;
-@@ -336,19 +350,8 @@
+       xseteuid(real_uid);
+@@ -336,12 +341,17 @@ char *match;
        ngood++;
        if (cmatch)
  	nperfect++;
 -      if (fdp && (firsts == -1 || (cmatch && nperfect == 1)))
--	{
++      // prefer the current one if one of the following is true:
++      // - we had no previous hit
++      // - the current one has a later timestamp than our previous one, and we haven't found a perfect match yet
++      // - this one is the first perfect match
++      if (fdp && (!schosen ||
++		(schosen && schosen->time_created < sent->time_created && nperfect == 0) ||
++		(cmatch && nperfect == 1)))
+ 	{
 -	  if (firsts != -1)
 -	    close(firsts);
 -	  firsts = sockfd;
 -	  firstn = sent->name;
--	  debug("  taken.\n");
--	}
--      else
--        {
--	  debug("  discarded.\n");
--	  close(sockfd);
--	}
-+      sent->good = 1;
-+      debug("  added to list.\n");
-     }
-   (void)closedir(dirp);
-   if (!lsflag && nperfect == 1)
-@@ -369,34 +372,42 @@
++	  if (schosen)
++	    close(schosen->fd);
++	  schosen = sent;
+ 	  debug("  taken.\n");
+ 	}
+       else
+@@ -369,36 +379,27 @@ char *match;
  	}
        for (sent = slist; sent; sent = sent->next)
  	{
+-	  switch (sent->mode)
 +	  char timestr[64];
-+	  if (sent->created == 0)
-+	    {
-+	      sprintf(timestr, "???");
-+	    } else {
-+	      strftime(timestr, 64, "%x %X", localtime(&sent->created));
-+	    }
-+	  printf("\t%s\t(%s)", sent->name, timestr);
- 	  switch (sent->mode)
++	  if (sent->time_created == 0)
  	    {
- 	    case 0700:
+-	    case 0700:
 -	      printf("\t%s\t(Attached)\n", sent->name);
-+	      printf("\t(Attached)\n");
- 	      break;
- 	    case 0600:
+-	      break;
+-	    case 0600:
 -	      printf("\t%s\t(Detached)\n", sent->name);
-+	      printf("\t(Detached)\n");
- 	      break;
+-	      break;
++	      sprintf(timestr, "??" "?");
++	    }
++	  else
++	    {
++	      strftime(timestr, 64, "%x %X", localtime(&sent->time_created));
++	    }
++          printf("\t%s\t(%s)\t(%s)\n", sent->name, timestr,
++		(sent->mode == 0700) ? "Attached" :
++		(sent->mode == 0600) ? "Detached" :
  #ifdef MULTIUSER
- 	    case 0701:
+-	    case 0701:
 -	      printf("\t%s\t(Multi, attached)\n", sent->name);
-+	      printf("\t(Multi, attached)\n");
- 	      break;
- 	    case 0601:
+-	      break;
+-	    case 0601:
 -	      printf("\t%s\t(Multi, detached)\n", sent->name);
-+	      printf("\t(Multi, detached)\n");
- 	      break;
+-	      break;
++		(sent->mode == 0701) ? "Multi, attached" :
++		(sent->mode == 0601) ? "Multi, detached" :
  #endif
- 	    case -1:
- 	      /* No trigraphs here! */
+-	    case -1:
+-	      /* No trigraphs here! */
 -	      printf("\t%s\t(Dead ?%c?)\n", sent->name, '?');
-+	      printf("\t(Dead ?%c?)\n", '?');
- 	      break;
- 	    case -2:
+-	      break;
+-	    case -2:
 -	      printf("\t%s\t(Removed)\n", sent->name);
-+	      printf("\t(Removed)\n");
- 	      break;
- 	    case -3:
+-	      break;
+-	    case -3:
 -	      printf("\t%s\t(Remote or dead)\n", sent->name);
-+	      printf("\t(Remote or dead)\n");
- 	      break;
- 	    case -4:
+-	      break;
+-	    case -4:
 -	      printf("\t%s\t(Private)\n", sent->name);
-+	      printf("\t(Private)\n");
- 	      break;
- 	    }
+-	      break;
+-	    }
++		(sent->mode ==   -1) ? "Dead ??" "?" :
++		(sent->mode ==   -2) ? "Removed" :
++		(sent->mode ==   -3) ? "Remote or dead" :
++		(sent->mode ==   -4) ? "Private" :
++		"Unknown");
  	}
-@@ -409,13 +420,37 @@
+     }
+   if (ndead && !quietflag)
+@@ -409,10 +410,10 @@ char *match;
        else
          Msg(0, m, ndead > 1 ? "s" : "", ndead > 1 ? "" : "es");	/* other args for nethack */
      }
 -  if (firsts != -1)
-+  for (sent = slist; sent; sent = sent->next)
++  if (schosen)
      {
 -      sprintf(SockPath + sdirlen, "/%s", firstn);
 -      *fdp = firsts;
-+      if (sent->good)
-+	{
-+	  schosen = sent;
-+	  break;
-+	}
-+    }
-+  if (schosen && fdp)
-+    {
-+      if (sockfd >= 0 && !strcmp(SockPath + sdirlen + 1, schosen->name))
-+	{
-+	  *fdp = sockfd;
-+	  sockfd = -1;
-+	}
-+      else
-+	{
-+	  sprintf(SockPath + sdirlen, "/%s", schosen->name);
-+	  *fdp = MakeClientSocket(0);
-+#ifdef USE_SETEUID
-+	  xseteuid(real_uid);
-+	  xsetegid(real_gid);
-+#endif
-+	}
++      sprintf(SockPath + sdirlen, "/%s", schosen->name);
++      *fdp = schosen->fd;
      }
    else
      SockPath[sdirlen] = 0;
-+  if (sockfd >= 0)
-+    {
-+      close(sockfd);
-+    }
-   for (sent = slist; sent; sent = nsent)
-     {
-       nsent = sent->next;
