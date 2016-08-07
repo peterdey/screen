@@ -1,4 +1,4 @@
-screen (4.4.0-4) UNRELEASED; urgency=medium
+screen (4.4.0-4) unstable; urgency=medium
 
   [ Jan C. Nordholz ]
   * Add patch to fix broken handling of "bind u digraph U+" (Closes:
@@ -13,7 +13,7 @@ screen (4.4.0-4) UNRELEASED; urgency=medium
   * debian/watch: Comment out Savannah download page. It's outdated and
     uscan insists on having only "one main upstream tarballs" URL.
 
- -- Axel Beckert <abe@debian.org>  Fri, 05 Aug 2016 00:47:48 +0200
+ -- Axel Beckert <abe@debian.org>  Sun, 07 Aug 2016 17:50:16 +0200
 
 screen (4.4.0-3) unstable; urgency=low
 
