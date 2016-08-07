@@ -11,6 +11,7 @@ Description: Add lookup code for the creation time of each session.
  .
  Patch 2/3: new utility functions
 Bug-Debian: https://bugs.debian.org/206572
+Forwarded: not-yet
 
 --- a/extern.h
 +++ b/extern.h

@@ -5,6 +5,7 @@ Description: Fixes broken handling of "bind u digraph U+"
 Bug: https://savannah.gnu.org/bugs/?48691
 Bug-Debian: https://bugs.debian.org/831672
 Author: Jan C. Nordholz <jnordholz@sec.t-labs.tu-berlin.de>
+Forwarded: yes
 
 --- a/process.c	2016-08-04 21:41:27.000000000 +0200
 +++ b/process.c	2016-08-04 21:42:37.916299040 +0200
