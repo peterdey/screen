@@ -3,14 +3,15 @@ screen (4.4.0-4) UNRELEASED; urgency=medium
   [ Jan C. Nordholz ]
   * Add patch to fix broken handling of "bind u digraph U+" (Closes:
     #831672)
+  * Consistency fix for 60-screen-4.2.1-debian4.1.0-compatibility.patch.
+  * Replace 80EXP_session_creation_time.patch with three smaller patches
+    and reworked functionality. (Hopefully closes: #507817)
 
   [ Axel Beckert ]
   * Cherry-pick upstream commit 1babc3f7 to fix crash with
     bumpleft/bumpright on blank window.
   * debian/watch: Comment out Savannah download page. It's outdated and
     uscan insists on having only "one main upstream tarballs" URL.
-  * Disable 80EXP_session_creation_time.patch for now since it contains a
-    race condition. (Closes: #507817, reopens #206572)
 
  -- Axel Beckert <abe@debian.org>  Fri, 05 Aug 2016 00:47:48 +0200
 

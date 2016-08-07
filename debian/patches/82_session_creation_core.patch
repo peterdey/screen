@@ -11,12 +11,11 @@ Description: Add lookup code for the creation time of each session.
  .
  Patch 3/3: implementation of actual new feature
 Bug-Debian: https://bugs.debian.org/206572
+Bug-Debian: https://bugs.debian.org/507817
 
-Index: screen/socket.c
-===================================================================
---- screen.orig/socket.c
-+++ screen/socket.c
-@@ -135,16 +135,18 @@ char *match;
+--- a/socket.c
++++ b/socket.c
+@@ -135,16 +135,18 @@
    int sdirlen;
    int  matchlen = 0;
    char *name, *n;
@@ -38,7 +37,7 @@ Index: screen/socket.c
  
    if (match)
      {
-@@ -170,7 +172,7 @@ char *match;
+@@ -170,7 +172,7 @@
    if ((dirp = opendir(SockPath)) == 0)
      Panic(errno, "Cannot opendir %s", SockPath);
  
@@ -47,7 +46,7 @@ Index: screen/socket.c
    slisttail = &slist;
    while ((dp = readdir(dirp)))
      {
-@@ -265,13 +267,16 @@ char *match;
+@@ -265,13 +267,16 @@
        debug("  store it.\n");
        if ((sent = (struct sent *)malloc(sizeof(struct sent))) == 0)
  	continue;
@@ -67,7 +66,7 @@ Index: screen/socket.c
  #ifdef USE_SETEUID
        /* MakeClientSocket sets ids back to eff */
        xseteuid(real_uid);
-@@ -336,12 +341,17 @@ char *match;
+@@ -336,12 +341,17 @@
        ngood++;
        if (cmatch)
  	nperfect++;
@@ -90,7 +89,7 @@ Index: screen/socket.c
  	  debug("  taken.\n");
  	}
        else
-@@ -369,36 +379,27 @@ char *match;
+@@ -369,36 +379,27 @@
  	}
        for (sent = slist; sent; sent = sent->next)
  	{
@@ -145,7 +144,7 @@ Index: screen/socket.c
  	}
      }
    if (ndead && !quietflag)
-@@ -409,10 +410,10 @@ char *match;
+@@ -409,10 +410,10 @@
        else
          Msg(0, m, ndead > 1 ? "s" : "", ndead > 1 ? "" : "es");	/* other args for nethack */
      }
