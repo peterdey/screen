@@ -13,5 +13,6 @@
 62-fix-RC_DIGRAPH-handling.patch
 63_cherrypick_1babc3f7_Fix_crash_when_bumping_blank_window.patch
 # 80-99: experimental patches, new features etc.
-# Disabled due to #507817
-#80EXP_session_creation_time.patch
+80_session_creation_docs.patch
+81_session_creation_util.patch
+82_session_creation_core.patch
