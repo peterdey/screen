@@ -1,30 +1,21 @@
-# $Id: screenrc,v 1.15 2003/10/08 11:39:03 zal Exp $
-#
 # /etc/screenrc
 # Stripped down version for udeb (debian-installer)
 # 2016  Roger Shimizu <rogershimizu@gmail.com>
 
-# ------------------------------------------------------------------------------
-# SCREEN SETTINGS
-# ------------------------------------------------------------------------------
+# SETTINGS
 
 startup_message off
-#nethack on
 
 #defflow on # will force screen to process ^S/^Q
 deflogin on
 #autodetach off
 
-# turn visual bell on
 vbell on
 vbell_msg "   Wuff  ----  Wuff!!  "
 
-# define a bigger scrollback, default is 100 lines
 defscrollback 1024
 
-# ------------------------------------------------------------------------------
-# SCREEN KEYBINDINGS
-# ------------------------------------------------------------------------------
+# KEYBINDINGS
 
 # Remove some stupid / dangerous key bindings
 bind ^k
@@ -37,19 +28,15 @@ bind I login on
 bind O login off
 bind } history
 
-# ------------------------------------------------------------------------------
 # TERMINAL SETTINGS
-# ------------------------------------------------------------------------------
 
-# sending of screen messages to hardstatus
 hardstatus alwaysfirstline "%{= kG}[%= %{= kw}%?%-Lw%?%{r} (%{W}%n*%f%t%?(%u)%?%{r})%{w}%?%+Lw%?%?%= %{g}][%{B} %M %d %{W}%c %{g}]"
 
 # Enable non-blocking mode to better cope with flaky ssh connections.
 defnonblock 5
 
-# ------------------------------------------------------------------------------
 # STARTUP SCREENS
-# ------------------------------------------------------------------------------
+
 # window 0: maps to window 1
 # window 1: debian installer
 # window 2: shell

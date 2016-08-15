@@ -1,3 +1,11 @@
+screen (4.4.0-5) UNRELEASED; urgency=medium
+
+  * Minimize screenrc for udeb from 1.9kB to 1.1kB without loss of
+    functionality by removing unneeded comments and ASCII-style
+    underlining.
+
+ -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
+
 screen (4.4.0-4) unstable; urgency=medium
 
   [ Jan C. Nordholz ]
