@@ -9,6 +9,8 @@ screen (4.4.0-5) UNRELEASED; urgency=medium
     + Drop explicit build-dependency on dh-autoreconf.
   * Cherry-pick f3a12f01 from upstream screen-v4 branch to fix crash with
     long $TERM variable.
+  * Fix typo "defualt" also in doc/screen.texinfo. (Already has been fixed
+    in man page. Nevertheless closes: #741141)
 
  -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
 
