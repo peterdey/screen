@@ -3,6 +3,10 @@ screen (4.4.0-5) UNRELEASED; urgency=medium
   * Minimize screenrc for udeb from 1.9kB to 1.1kB without loss of
     functionality by removing unneeded comments and ASCII-style
     underlining.
+  * Bump debhelper compatibility to 10.
+    + Update versioned debhelper build-dependency accordingly.
+    + Drop "--parallel --with autoreconf" from debian/rules.
+    + Drop explicit build-dependency on dh-autoreconf.
 
  -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
 
