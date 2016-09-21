@@ -7,6 +7,8 @@ screen (4.4.0-5) UNRELEASED; urgency=medium
     + Update versioned debhelper build-dependency accordingly.
     + Drop "--parallel --with autoreconf" from debian/rules.
     + Drop explicit build-dependency on dh-autoreconf.
+  * Cherry-pick f3a12f01 from upstream screen-v4 branch to fix crash with
+    long $TERM variable.
 
  -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
 
