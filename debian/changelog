@@ -11,6 +11,8 @@ screen (4.4.0-5) UNRELEASED; urgency=medium
     long $TERM variable.
   * Fix typo "defualt" also in doc/screen.texinfo. (Already has been fixed
     in man page. Nevertheless closes: #741141)
+  * Update some links debian/upstream/metadata to reflect the fact that we
+    follow GNU Screen's stable branch (called screen-v4).
 
  -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
 
