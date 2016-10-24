@@ -1,4 +1,4 @@
-screen (4.4.0-5) UNRELEASED; urgency=medium
+screen (4.4.0-5) unstable; urgency=medium
 
   * Minimize screenrc for udeb from 1.9kB to 1.1kB without loss of
     functionality by removing unneeded comments and ASCII-style
@@ -11,12 +11,12 @@ screen (4.4.0-5) UNRELEASED; urgency=medium
     long $TERM variable.
   * Fix typo "defualt" also in doc/screen.texinfo. (Already has been fixed
     in man page. Nevertheless closes: #741141)
-  * Update some links debian/upstream/metadata to reflect the fact that we
-    follow GNU Screen's stable branch (called screen-v4).
+  * Update some links in debian/upstream/metadata to reflect the fact that
+    we follow GNU Screen's stable branch (called screen-v4).
   * Add Antti Järvinen as co-maintainer. Thanks for the offer to help!
     (Closes: #654116)
 
- -- Axel Beckert <abe@debian.org>  Mon, 15 Aug 2016 23:48:50 +0200
+ -- Axel Beckert <abe@debian.org>  Tue, 25 Oct 2016 01:38:19 +0200
 
 screen (4.4.0-4) unstable; urgency=medium
 
