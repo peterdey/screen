@@ -71,6 +71,9 @@ override_dh_auto_install:
 override_dh_installinit:
 	dh_installinit --no-start --init-script='screen-cleanup'
 
+override_dh_systemd_enable:
+	dh_systemd_enable --name=screen-cleanup
+
 override_dh_fixperms:
 	dh_fixperms -X/usr/bin/screen
 
