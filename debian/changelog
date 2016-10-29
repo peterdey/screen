@@ -1,6 +1,7 @@
 screen (4.4.0-6) UNRELEASED; urgency=medium
 
   * Fix double installation of debian/screen.tmpfile. (Closes: #842440)
+  * Remove redundant quotes in debian/rules.
 
  -- Axel Beckert <abe@debian.org>  Sat, 29 Oct 2016 16:05:22 +0200
 
