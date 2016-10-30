@@ -66,6 +66,7 @@ override_dh_auto_install:
 	chmod 2755      $(ROOT)/usr/bin/screen $(ROOT_UDEB)/usr/bin/screen
 	# Fix package-contains-info-dir-file, remove /usr/share/info/dir.gz
 	rm -f $(ROOT)/usr/share/info/dir*
+	# Remove documentation from udeb
 	rm -rf $(ROOT_UDEB)/usr/share/info $(ROOT_UDEB)/usr/share/man
 
 override_dh_installinit:
