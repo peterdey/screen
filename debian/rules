@@ -33,7 +33,8 @@ override_dh_auto_clean:
 
 override_dh_auto_configure:
 	dh_auto_configure -B build -- $(SCREEN_CONFIGURE) --enable-pam
-	# to minimize to library dependency, udeb binary is without "--enable-pam"
+	# To minimize the library dependencies, the .udeb binary is
+	# built without "--enable-pam"
 	dh_auto_configure -B build-udeb -- $(SCREEN_CONFIGURE)
 	# Assert the use of fifos instead of sockets
 	cd build;      grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
