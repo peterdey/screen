@@ -4,6 +4,7 @@ screen (4.4.0-6) UNRELEASED; urgency=medium
   * debian/rules:
     + Factor out common dh_auto_configure parameters for .deb and .udeb.
     + Remove redundant quotes.
+    + dh_auto_configure: Use shorter -B instead of --builddirectory.
 
  -- Axel Beckert <abe@debian.org>  Sat, 29 Oct 2016 16:05:22 +0200
 
