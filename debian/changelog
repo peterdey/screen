@@ -1,4 +1,4 @@
-screen (4.4.0-6) UNRELEASED; urgency=medium
+screen (4.4.0-6) unstable; urgency=medium
 
   * Fix double installation of debian/screen.tmpfile. (Closes: #842440)
   * debian/rules:
@@ -6,7 +6,7 @@ screen (4.4.0-6) UNRELEASED; urgency=medium
     + Remove redundant quotes.
     + dh_auto_configure: Use shorter -B instead of --builddirectory.
 
- -- Axel Beckert <abe@debian.org>  Sat, 29 Oct 2016 16:05:22 +0200
+ -- Axel Beckert <abe@debian.org>  Sun, 30 Oct 2016 05:44:17 +0100
 
 screen (4.4.0-5) unstable; urgency=medium
 
