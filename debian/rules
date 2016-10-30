@@ -15,6 +15,15 @@ ROOT := $(CURDIR)/debian/screen
 ROOT_UDEB := $(CURDIR)/debian/screen-udeb
 # statically define this... sucko
 TTYGROUP := 5
+# Common configure options for .deb and .udeb
+SCREEN_CONFIGURE=--with-socket-dir=/var/run/screen \
+		 --with-pty-mode=0620 \
+		 --with-pty-group=${TTYGROUP} \
+		 --enable-rxvt_osc \
+		 --with-sys-screenrc=/etc/screenrc \
+		 --enable-colors256 \
+		 --enable-telnet \
+		 --enable-use-locale
 
 %:
 	dh $@
@@ -23,26 +32,9 @@ override_dh_auto_clean:
 	rm -rf build build-udeb
 
 override_dh_auto_configure:
-	dh_auto_configure --builddirectory build -- \
-		    --with-socket-dir=/var/run/screen \
-		    --enable-pam \
-		    --with-pty-mode=0620 \
-		    --with-pty-group=${TTYGROUP} \
-		    --enable-rxvt_osc \
-		    --with-sys-screenrc=/etc/screenrc \
-		    --enable-colors256 \
-		    --enable-telnet \
-		    --enable-use-locale
+	dh_auto_configure --builddirectory build -- $(SCREEN_CONFIGURE) --enable-pam
 	# to minimize to library dependency, udeb binary is without "--enable-pam"
-	dh_auto_configure --builddirectory build-udeb -- \
-		    --with-socket-dir=/var/run/screen \
-		    --with-pty-mode=0620 \
-		    --with-pty-group=${TTYGROUP} \
-		    --enable-rxvt_osc \
-		    --with-sys-screenrc=/etc/screenrc \
-		    --enable-colors256 \
-		    --enable-telnet \
-		    --enable-use-locale
+	dh_auto_configure --builddirectory build-udeb -- $(SCREEN_CONFIGURE)
 	# Assert the use of fifos instead of sockets
 	cd build;      grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
 	cd build-udeb; grep -q "define.*NAMEDPIPE.*1" config.h || echo "#define NAMEDPIPE 1" >> config.h
