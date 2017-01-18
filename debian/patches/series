@@ -10,10 +10,7 @@
 58-show-encoding-hardstatus.patch
 60-screen-4.2.1-debian4.1.0-compatibility.patch
 61-default-PATH_MAX-if-undefined-for-hurd.patch
-62-fix-RC_DIGRAPH-handling.patch
-63_cherrypick_1babc3f7_Fix_crash_when_bumping_blank_window.patch
 # 80-99: experimental patches, new features etc.
-64_cherrypick_f3a12f01_fix_crash_with_long_TERM.patch
 80_session_creation_docs.patch
 81_session_creation_util.patch
 82_session_creation_core.patch

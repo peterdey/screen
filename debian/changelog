@@ -1,3 +1,15 @@
+screen (4.5.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+    + Drop all cherry-picked patches.
+    + Refresh 11replace_doc_paths.patch,
+      58-show-encoding-hardstatus.patch, and
+      80_session_creation_docs.patch
+    + Remove hunks from 20fix_typos.patch which were fixed upstream.
+    + Drop 62-fix-RC_DIGRAPH-handling.patch, applied upstream.
+
+ -- Axel Beckert <abe@debian.org>  Wed, 18 Jan 2017 02:03:31 +0100
+
 screen (4.4.0-6) unstable; urgency=medium
 
   * Fix double installation of debian/screen.tmpfile. (Closes: #842440)

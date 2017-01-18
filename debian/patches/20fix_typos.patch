@@ -25,16 +25,7 @@ Bug-Debian: https://bugs.debian.org/741141
    debug("NOT LOGGED.\n");
 --- a/doc/screen.1
 +++ b/doc/screen.1
-@@ -376,7 +376,7 @@
- .TP 5
- .BI "\-T " term
- Set the $TERM environment varible using the spcified term as
--opposed to the defualt setting of \fBscreen\fP.
-+opposed to the default setting of \fBscreen\fP.
- .TP 5
- .B \-U
- Run screen in UTF-8 mode. This option tells screen that your terminal
-@@ -1354,8 +1354,8 @@
+@@ -1356,8 +1356,8 @@
  \fBB\fP, \fBE\fP move the cursor WORD by WORD (as in vi).
  .br 
  .ti -2n
@@ -45,14 +36,3 @@ Bug-Debian: https://bugs.debian.org/741141
  move the cursor to the 3rd 'y' to the right.)
  .br
  .ti -2n
---- a/doc/screen.texinfo
-+++ b/doc/screen.texinfo
-@@ -439,7 +439,7 @@
- 
- @item -T @var{term}
- Set the $TERM enviroment varible using the spcified @emph{term} as 
--opposed to the defualt setting of @code{screen}.
-+opposed to the default setting of @code{screen}.
- 
- @item -U
- Run screen in UTF-8 mode. This option tells screen that your terminal

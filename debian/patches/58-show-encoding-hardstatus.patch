@@ -10,28 +10,29 @@ Bug-Debian: https://bugs.debian.org/533498
 
 --- a/screen.c
 +++ b/screen.c
-@@ -2826,6 +2826,18 @@
- 	    }
- 	  p += strlen(p) - 1;
- 	  break;
-+	#ifdef ENCODINGS
-+	case 'e':
-+	    *p = 0;
-+	    D_encoding = nwin_options.encoding > 0 ? nwin_options.encoding : 0;
-+	    if (win && win->w_encoding)
-+            {
-+		*p++ = ' ';
-+		strcpy(p, EncodingName(win->w_encoding));
-+            }
-+            p += strlen(p) - 1;
-+            break;
-+	#endif
- 	case '{':
-           {
- 	    char rbuf[128];
+@@ -2761,6 +2761,19 @@
+       p += strlen(p) - 1;
+       break;
+ 
++      #ifdef ENCODINGS
++      case 'e':
++        *p = 0;
++        D_encoding = nwin_options.encoding > 0 ? nwin_options.encoding : 0;
++        if (win && win->w_encoding)
++          {
++            *p++ = ' ';
++            strcpy(p, EncodingName(win->w_encoding));
++          }
++          p += strlen(p) - 1;
++          break;
++      #endif
++
+     case '{':
+     {
+       char rbuf[128];
 --- a/process.c
 +++ b/process.c
-@@ -3777,6 +3777,7 @@
+@@ -3783,6 +3783,7 @@
  	    {
  	      WinSwitchEncoding(fore, n);
  	      ResetCharsets(fore);
