@@ -1,5 +1,5 @@
 .\" vi:set wm=5
-.TH SCREEN 1 "May 2015"
+.TH SCREEN 1 "Dec 2016"
 .if n .ds Q \&"
 .if n .ds U \&"
 .if t .ds Q ``
@@ -261,7 +261,9 @@ Ask your system administrator if you are not sure. Remove sessions with the
 .B \-L
 tells
 .I screen
-to turn on automatic output logging for the windows.
+to turn on automatic output logging for the windows. By default, logfile's name
+is screenlog.1. You can sets new name: add it right after -L option e.g. "screen
+-L my_logfile".
 .TP 5
 .B \-m
 causes
@@ -375,8 +377,8 @@ sets the title (a.\|k.\|a.) for the default shell or specified program.
 See also the \*Qshelltitle\*U .screenrc command.
 .TP 5
 .BI "\-T " term
-Set the $TERM environment varible using the spcified term as
-opposed to the defualt setting of \fBscreen\fP.
+Set the $TERM environment variable using the specified term as
+opposed to the default setting of \fBscreen\fP.
 .TP 5
 .B \-U
 Run screen in UTF-8 mode. This option tells screen that your terminal
@@ -1567,6 +1569,13 @@ new windows is changed. Shows current default if called without
 argument.
 .sp
 .ne 3
+.BR "defdynamictitle on" | off
+.PP
+Set default behaviour for new windows regarding if screen should change window
+title when seeing proper escape sequence. See also "TITLES (naming windows)"
+section.
+.sp
+.ne 3
 .BI "defescape " xy
 .PP
 Set the default command characters. This is equivalent to the 
@@ -1863,6 +1872,12 @@ like
 .IR captoinfo
 and then compile the entry with 
 .IR tic .
+.sp
+.ne 3
+.BR "dynamictitle on" | off
+.PP
+Change behaviour for windows regarding if screen should change window title
+when seeing proper escape sequence. See also "TITLES (naming windows)" section.
 .sp
 .ne 3
 .BR "echo " [ \-n ]
@@ -4000,7 +4015,8 @@ Interactively, there is the title-string escape-sequence
 The former can be output from an application to control the window's name
 under software control, and the latter will prompt for a name when typed.
 You can also bind pre-defined names to keys with the \*Qtitle\*U command
-to set things quickly without prompting.
+to set things quickly without prompting. Changing title bythis escape sequence
+can be controlled by \fBdefdynamictitle\fp and \fBdynamictitle\fP commands. 
 .PP
 Finally,
 .I screen
