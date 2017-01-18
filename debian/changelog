@@ -1,4 +1,4 @@
-screen (4.5.0-1) UNRELEASED; urgency=medium
+screen (4.5.0-1) unstable; urgency=medium
 
   * New upstream release.
     + Drop all cherry-picked patches.
@@ -8,7 +8,7 @@ screen (4.5.0-1) UNRELEASED; urgency=medium
     + Remove hunks from 20fix_typos.patch which were fixed upstream.
     + Drop 62-fix-RC_DIGRAPH-handling.patch, applied upstream.
 
- -- Axel Beckert <abe@debian.org>  Wed, 18 Jan 2017 02:03:31 +0100
+ -- Axel Beckert <abe@debian.org>  Wed, 18 Jan 2017 02:43:52 +0100
 
 screen (4.4.0-6) unstable; urgency=medium
 
