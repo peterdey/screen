@@ -1,1 +1,1 @@
-d /var/run/screen 0775 root utmp
+d /run/screen 0775 root utmp

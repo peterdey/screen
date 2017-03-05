@@ -16,7 +16,7 @@ ROOT_UDEB := $(CURDIR)/debian/screen-udeb
 # statically define this... sucko
 TTYGROUP := 5
 # Common configure options for .deb and .udeb
-SCREEN_CONFIGURE=--with-socket-dir=/var/run/screen \
+SCREEN_CONFIGURE=--with-socket-dir=/run/screen \
 		 --with-pty-mode=0620 \
 		 --with-pty-group=${TTYGROUP} \
 		 --enable-rxvt_osc \

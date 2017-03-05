@@ -9,7 +9,7 @@ Forwarded: not-needed
  forked from the parent screen process, not from the invoking shell.
  .PP
 -If \*Q/etc/utmp\*U is writable by
-+If \*Q/var/run/utmp\*U is writable by
++If \*Q/run/utmp\*U is writable by
  .IR screen ,
  an appropriate record will be written to this file for each window, and
  removed when the window is terminated.
@@ -18,7 +18,7 @@ Forwarded: not-needed
  .TP 5
  .BR \-l " and " \-ln
 -turns login mode on or off (for /etc/utmp updating).
-+turns login mode on or off (for /var/run/utmp updating).
++turns login mode on or off (for /run/utmp updating).
  This can also be defined through the \*Qdeflogin\*U .screenrc command.
  .TP 5
  .BR \-ls " [" \fImatch ]
@@ -27,7 +27,7 @@ Forwarded: not-needed
  .SH CUSTOMIZATION
  The \*Qsocket directory\*U defaults either to $HOME/.screen or simply to
 -/tmp/screens or preferably to /usr/local/screens chosen at compile-time. If
-+/tmp/screens or preferably to /var/run/screen chosen at compile-time. If
++/tmp/screens or preferably to /run/screen chosen at compile-time. If
  .I screen
  is installed setuid-root, then the administrator
  should compile
@@ -63,7 +63,7 @@ Forwarded: not-needed
 +Read in after /etc/screenrc
  .IP $SCREENDIR/S\-<login>
 -.IP /local/screens/S\-<login>
-+.IP /var/run/screen/S\-<login>
++.IP /run/screen/S\-<login>
  Socket directories (default)
  .IP /usr/tmp/screens/S\-<login>
  Alternate socket directories.
@@ -72,7 +72,7 @@ Forwarded: not-needed
  .IP /etc/termcap
  Terminal capability databases
 -.IP /etc/utmp
-+.IP /var/run/utmp
++.IP /run/utmp
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
@@ -81,10 +81,10 @@ Forwarded: not-needed
  to be able to correctly change the owner of the tty device file for
  each window.
 -Special permission may also be required to write the file \*Q/etc/utmp\*U.
-+Special permission may also be required to write the file \*Q/var/run/utmp\*U.
++Special permission may also be required to write the file \*Q/run/utmp\*U.
  .IP \(bu
 -Entries in \*Q/etc/utmp\*U are not removed when
-+Entries in \*Q/var/run/utmp\*U are not removed when
++Entries in \*Q/run/utmp\*U are not removed when
  .I screen
  is killed with SIGKILL.
  This will cause some programs (like "w" or "rwho")
@@ -95,7 +95,7 @@ Forwarded: not-needed
  forked from the parent screen process, not from the invoking shell.
  
 -If @file{/etc/utmp} is writable by @code{screen}, an appropriate record
-+If @file{/var/run/utmp} is writable by @code{screen}, an appropriate record
++If @file{/run/utmp} is writable by @code{screen}, an appropriate record
  will be written to this file for each window, and removed when the
  window is closed.  This is useful for working with @code{talk},
  @code{script}, @code{shutdown}, @code{rsend}, @code{sccs} and other
@@ -104,7 +104,7 @@ Forwarded: not-needed
  @item -l
  @itemx -ln
 -Turn login mode on or off (for @file{/etc/utmp} updating).  This option
-+Turn login mode on or off (for @file{/var/run/utmp} updating).  This option
++Turn login mode on or off (for @file{/run/utmp} updating).  This option
  is equivalent to the @code{deflogin} command (@pxref{Login}).
  
  @item -ls [@var{match}]
@@ -122,7 +122,7 @@ Forwarded: not-needed
  Place where to collect logfiles.  @xref{Log}.
  @item login [@var{state}]
 -Log the window in @file{/etc/utmp}.  @xref{Login}.
-+Log the window in @file{/var/run/utmp}.  @xref{Login}.
++Log the window in @file{/run/utmp}.  @xref{Login}.
  @item logtstamp [@var{state}]
  Configure logfile time-stamps.  @xref{Log}.
  @item mapdefault
@@ -131,7 +131,7 @@ Forwarded: not-needed
  * Console::			See the host's console messages
  * Kill::                        Destroy an unwanted window
 -* Login::                       Control @file{/etc/utmp} logging
-+* Login::                       Control @file{/var/run/utmp} logging
++* Login::                       Control @file{/run/utmp} logging
  * Mode::                        Control the file mode of the pty
  * Monitor::                     Watch for activity or inactivity in a window
  * Windows::			List the active windows
@@ -140,7 +140,7 @@ Forwarded: not-needed
  @deffn Command login [state]
  (@kbd{C-a L})@*
 -Adds or removes the entry in @file{/etc/utmp} for the current window.
-+Adds or removes the entry in @file{/var/run/utmp} for the current window.
++Adds or removes the entry in @file{/run/utmp} for the current window.
  This controls whether or not the window is @dfn{logged in}.  In addition
  to this toggle, it is convenient to have ``log in'' and ``log out''
  keys.  For instance, @code{bind I login on} and @code{bind O 
@@ -161,7 +161,7 @@ Forwarded: not-needed
  @item @code{$SCREENDIR}/S-@var{login}
  
 -@item /local/screens/S-@var{login}
-+@item /var/run/screen/S-@var{login}
++@item /run/screen/S-@var{login}
  Socket directories (default)
  
  @item /usr/tmp/screens/S-@var{login}
@@ -170,7 +170,7 @@ Forwarded: not-needed
  Terminal capability databases
  
 -@item /etc/utmp
-+@item /var/run/utmp
++@item /run/utmp
  Login records
  
  @item @code{$LOCKPRG}
@@ -179,11 +179,11 @@ Forwarded: not-needed
  correctly change the owner of the tty device file for each window.
  Special permission may also be required to write the file
 -@file{/etc/utmp}.
-+@file{/var/run/utmp}.
++@file{/run/utmp}.
  
  @item
 -Entries in @file{/etc/utmp} are not removed when @code{screen} is killed
-+Entries in @file{/var/run/utmp} are not removed when @code{screen} is killed
++Entries in @file{/run/utmp} are not removed when @code{screen} is killed
  with SIGKILL.  This will cause some programs (like "w" or "rwho") to
  advertise that a user is logged on who really isn't.
  
@@ -192,7 +192,7 @@ Forwarded: not-needed
  
  The socket directory defaults either to @file{$HOME/.screen} or simply to 
 -@file{/tmp/screens} or preferably to @file{/usr/local/screens} chosen at 
-+@file{/tmp/screens} or preferably to @file{/var/run/screen} chosen at 
++@file{/tmp/screens} or preferably to @file{/run/screen} chosen at 
  compile-time. If @code{screen} is installed
  setuid root, then the administrator should compile screen with an
  adequate (not NFS mounted) @code{SOCKDIR}. If @code{screen} is not
