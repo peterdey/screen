@@ -9,6 +9,10 @@ screen (4.5.1-1) UNRELEASED; urgency=medium
     + Refresh patches 11replace_doc_paths.patch, 45suppress_remap.patch,
       58-show-encoding-hardstatus.patch, 80_session_creation_docs.patch
     + Add new patch to fix syntax error in doc/screen.texinfo.
+  * Change Build-Conflicts against libutempter-dev to Build-Depends and
+    patch configure.ac to sport a --enable-utempter switch.
+  * Enable libutempter in normal build, stay with setgid utmp for udeb.
+    (Closes: #819781)
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Jan 2017 13:24:35 +0100
 

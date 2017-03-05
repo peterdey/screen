@@ -11,6 +11,7 @@
 61-default-PATH_MAX-if-undefined-for-hurd.patch
 # 80-99: experimental patches, new features etc.
 62-fix-texinfo-syntax-error.patch
+63-add-utempter-switch.patch
 80_session_creation_docs.patch
 81_session_creation_util.patch
 82_session_creation_core.patch
