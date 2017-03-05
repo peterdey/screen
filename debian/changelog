@@ -1,4 +1,4 @@
-screen (4.5.1-2) UNRELEASED; urgency=low
+screen (4.5.1-2) experimental; urgency=low
 
   * Replace all occurrences of /var/run/ in packaging with /run/. (Closes:
     #856824)
@@ -7,7 +7,7 @@ screen (4.5.1-2) UNRELEASED; urgency=low
       (duplicate word) root". (It's user "root" and group "root".)
   * Reflow README.Debian to lines with less than 80 characters per line.
 
- -- Axel Beckert <abe@debian.org>  Sun, 05 Mar 2017 17:21:01 +0100
+ -- Axel Beckert <abe@debian.org>  Sun, 05 Mar 2017 19:00:00 +0100
 
 screen (4.5.1-1) experimental; urgency=low
 
