@@ -8,7 +8,7 @@ Debian Modifications
 --------------------
   * added Debian package maintenance files
   * Use /run/screen as socket directory
-  * Make it set-gid "utmp" instead of setuid root
+  * udeb only: Use setgid "utmp" instead of setuid root or libutempter.
 
 
 Debian Screen Q&A
@@ -102,28 +102,22 @@ A: Firstly look for the same question in FAQ.gz. If the problem persists:
 
 Q: Multiuser mode is not working - how can I enable it?
 
-A: Screen has to be setuid root to accomplish this. (Note the security implications
-   this has! Also bear in mind that setuid programs remove some variables from their
-   environment for exactly this reason - see ld.so(1).) If you still want to enable
-   the feature, you may do so with the following commands:
+A: Screen has to be setuid root to accomplish this. (Note the security
+   implications this has! See e.g. https://bugs.debian.org/852484 for
+   a bug which becomes a root exploit with this. Also bear in mind
+   that setuid programs remove some variables from their environment
+   for exactly this reason - see ld.so(1).) If you still want to
+   enable the feature, you may do so with the following commands:
 
-] dpkg-statoverride --update --add root utmp 4755 /usr/bin/screen
+] dpkg-statoverride --update --add root root 4755 /usr/bin/screen
 ] chmod 0755 /run/screen
 ] echo 'd /run/screen 0755 root utmp' > /etc/tmpfiles.d/screen-cleanup.conf
 
-   dpkg-statoverride will make sure that the modified permissions remain in effect
-   even if a new version of the screen package is installed. /run/screen will
-   be automatically recreated with the proper permissions if the directory lives
-   on volatile storage (doesn't persist between subsequent reboots).
-
-
-Q: I don't want screen to be setuid *or* setgid - how do I disable that?
-
-A: As above, via dpkg-statoverride:
-
-] dpkg-statoverride --update --add root utmp 0755 /usr/bin/screen
-] chmod 1777 /run/screen
-] echo 'd /run/screen 1777 root utmp' > /etc/tmpfiles.d/screen-cleanup.conf
+   dpkg-statoverride will make sure that the modified permissions
+   remain in effect even if a new version of the screen package is
+   installed. /run/screen will be automatically recreated with the
+   proper permissions if the directory lives on volatile storage
+   (doesn't persist between subsequent reboots).
 
 
 Q: I've configured screen with different permissions, but I want to go back to
@@ -132,7 +126,7 @@ Q: I've configured screen with different permissions, but I want to go back to
 A:
 
 ] dpkg-statoverride --remove /usr/bin/screen
-] chmod 0775 /run/screen
+] chmod 1777 /run/screen
 ] rm /etc/tmpfiles.d/screen-cleanup.conf
 
- -- Axel Beckert <abe@debian.org>, Sun,  5 Mar 2017 17:23:27 +0100
+ -- Axel Beckert <abe@debian.org>, Sun,  5 Mar 2017 18:19:54 +0100
