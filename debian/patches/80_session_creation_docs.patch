@@ -24,7 +24,7 @@ Forwarded: not-yet
  .I screen
  sessions.
  Sessions marked `detached' can be resumed with \*Qscreen \-r\*U. Those marked
-@@ -349,7 +349,7 @@
+@@ -351,7 +351,7 @@
  .I screen
  is detached. Otherwise lists available sessions.
  .B \-RR
@@ -33,7 +33,7 @@ Forwarded: not-yet
  .I screen
  session it finds.  If successful, all other command-line options are ignored.
  If no detached session exists, starts a new session using the specified
-@@ -359,6 +359,8 @@
+@@ -361,6 +361,8 @@
  .I screen
  is run as a login-shell (actually screen uses \*Q\-xRR\*U in that case).
  For combinations with the \fB\-d\fP/\fB\-D\fP option see there.
@@ -54,7 +54,7 @@ Forwarded: not-yet
  with @code{screen -r}.  Those marked @samp{attached} are running and
  have a controlling terminal.  If the session runs in multiuser mode,
  it is marked @samp{multi}.  Sessions marked as @samp{unreachable} either
-@@ -410,14 +411,15 @@
+@@ -414,14 +415,15 @@
  when only one @code{screen} is detached. Otherwise lists available sessions.
  
  @item -RR

@@ -4,7 +4,7 @@ Bugs-Debian: https://bugs.debian.org/484647
 
 --- a/termcap.c
 +++ b/termcap.c
-@@ -552,8 +552,6 @@
+@@ -549,8 +549,6 @@
        else
  	break;
      }
