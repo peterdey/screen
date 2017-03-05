@@ -3,6 +3,7 @@ screen (4.5.1-2) UNRELEASED; urgency=low
   * Replace all occurrences of /var/run/ in packaging with /run/. (Closes:
     #856824)
   * Update README.Debian with regards to libutempter usage.
+  * Reflow README.Debian to lines with less than 80 characters per line.
 
  -- Axel Beckert <abe@debian.org>  Sun, 05 Mar 2017 17:21:01 +0100
 
