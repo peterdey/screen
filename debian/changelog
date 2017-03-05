@@ -8,6 +8,7 @@ screen (4.5.1-1) UNRELEASED; urgency=medium
     + Remove 20fix_typos.patch, applied upstream.
     + Refresh patches 11replace_doc_paths.patch, 45suppress_remap.patch,
       58-show-encoding-hardstatus.patch, 80_session_creation_docs.patch
+    + Add new patch to fix syntax error in doc/screen.texinfo.
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Jan 2017 13:24:35 +0100
 
