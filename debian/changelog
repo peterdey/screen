@@ -1,3 +1,10 @@
+screen (4.5.0-5) UNRELEASED; urgency=low
+
+  * Replace all occurrences of /var/run/ in packaging with /run/. (Closes:
+    #856824)
+
+ -- Axel Beckert <abe@debian.org>  Mon, 03 Apr 2017 01:12:34 +0200
+
 screen (4.5.0-4) unstable; urgency=low
 
   * Add CVE-ID to previous changelog entry and

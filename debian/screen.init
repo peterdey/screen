@@ -19,7 +19,7 @@ set -e
 
 test -f /usr/bin/screen || exit 0
 
-SCREENDIR=/var/run/screen
+SCREENDIR=/run/screen
 
 case "$1" in
 start)
