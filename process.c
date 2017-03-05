@@ -185,7 +185,7 @@ extern char screenterm[], HostName[], version[];
 extern struct NewWindow nwin_undef, nwin_default;
 extern struct LayFuncs WinLf, MarkLf;
 
-extern int Z0width, Z1width;
+extern const int Z0width, Z1width;
 extern int real_uid, real_gid;
 
 #ifdef NETHACK
@@ -439,6 +439,7 @@ static char *resizeprompts[] = {
   "resize -l -v # lines: ",
   "resize -l -b # lines: ",
 };
+
 
 static int
 parse_input_int(buf, len, val)
@@ -6181,7 +6182,6 @@ char *fn, **av;
 	}
       ++av;
     }
-  num = 0;
   if (av && *av && IsNumColon(*av, 10, buf, sizeof(buf)))
     {
       if (*buf != '\0')
