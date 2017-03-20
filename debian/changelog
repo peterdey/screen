@@ -2,6 +2,8 @@ screen (4.5.0-4) UNRELEASED; urgency=medium
 
   * Add CVE-ID to previous changelog entry and
     62-reverse-cherry-pick-5460f5d2-to-fix-privilege-escalation.patch.
+  * Apply patch by Samuel Thibault to fix terminal garbage in Debian
+    Installer over serial line. (Closes: #857808)
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Jan 2017 13:24:35 +0100
 
