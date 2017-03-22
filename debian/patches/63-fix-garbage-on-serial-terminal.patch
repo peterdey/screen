@@ -6,7 +6,7 @@ Bug: https://savannah.gnu.org/bugs/?50588
 
 --- a/termcap.c
 +++ b/termcap.c
-@@ -486,6 +486,8 @@
+@@ -483,6 +483,8 @@
  
    D_tcinited = 1;
    MakeTermcap(0);

@@ -1,6 +1,7 @@
 screen (4.5.1-4) UNRELEASED; urgency=low
 
   * Merge 4.5.0-4 upload into master branch.
+    + Refresh 63-fix-garbage-on-serial-terminal.patch.
 
  -- Axel Beckert <abe@debian.org>  Wed, 22 Mar 2017 23:40:25 +0100
 
