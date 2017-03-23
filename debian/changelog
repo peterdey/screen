@@ -6,6 +6,15 @@ screen (4.5.1-4) UNRELEASED; urgency=low
 
  -- Axel Beckert <abe@debian.org>  Wed, 22 Mar 2017 23:40:25 +0100
 
+screen (4.5.0-4) unstable; urgency=low
+
+  * Add CVE-ID to 4.5.0-3 changelog entry and to
+    62-reverse-cherry-pick-5460f5d2-to-fix-privilege-escalation.patch.
+  * Apply patch by Samuel Thibault to fix terminal garbage in Debian
+    Installer over serial line. (Closes: #857808)
+
+ -- Axel Beckert <abe@debian.org>  Wed, 22 Mar 2017 01:13:07 +0100
+
 screen (4.5.1-3) experimental; urgency=low
 
   * Also change permissions (wrt. to utempter usage) in
@@ -41,15 +50,6 @@ screen (4.5.1-1) experimental; urgency=low
     (Closes: #819781)
 
  -- Axel Beckert <abe@debian.org>  Sun, 05 Mar 2017 02:59:04 +0100
-
-screen (4.5.0-4) unstable; urgency=low
-
-  * Add CVE-ID to previous changelog entry and
-    62-reverse-cherry-pick-5460f5d2-to-fix-privilege-escalation.patch.
-  * Apply patch by Samuel Thibault to fix terminal garbage in Debian
-    Installer over serial line. (Closes: #857808)
-
- -- Axel Beckert <abe@debian.org>  Wed, 22 Mar 2017 01:13:07 +0100
 
 screen (4.5.0-3) unstable; urgency=medium
 
