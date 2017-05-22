@@ -19,6 +19,7 @@ Description: Ignore logfile's name that begins with the "-" symbol
  will not be interpreted by screen as a name of logfile.
 Bug-Debian: https://bugs.debian.org/863095
 Bug: https://savannah.gnu.org/bugs/?50440
+Reviewd-By: Axel Beckert <abe@debian.org>
 
 --- a/doc/screen.1
 +++ b/doc/screen.1
@@ -48,12 +49,17 @@ Bug: https://savannah.gnu.org/bugs/?50440
  Tell @code{screen} to ignore the @code{$STY} environment variable.  When
 --- a/screen.c
 +++ b/screen.c
-@@ -670,7 +670,7 @@
+@@ -669,8 +669,11 @@
+           case 'L':
              if (--ac != 0) {
                screenlogfile = SaveStr(*++av);
-               if (screenlogfile[0] == '-')
+-              if (screenlogfile[0] == '-')
 -                Panic(0, "-L: logfile name can not start with \"-\" symbol");
++              if (screenlogfile[0] == '-') {
 +                screenlogfile = SaveStr("screenlog.%n");
++                av--;
++                ac++;
++              }
                if (strlen(screenlogfile) > PATH_MAX)
                  Panic(0, "-L: logfile name too long. (max. %d char)", PATH_MAX);
              }
