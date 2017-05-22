@@ -12,6 +12,7 @@
 61-default-PATH_MAX-if-undefined-for-hurd.patch
 62-reverse-cherry-pick-5460f5d2-to-fix-privilege-escalation.patch
 63-fix-garbage-on-serial-terminal.patch
+64-cherry-pick-c14e05e7-to-fix-cli-api-regression.patch
 # 80-99: experimental patches, new features etc.
 80_session_creation_docs.patch
 81_session_creation_util.patch

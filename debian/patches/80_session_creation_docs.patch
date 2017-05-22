@@ -54,7 +54,7 @@ Forwarded: not-yet
  with @code{screen -r}.  Those marked @samp{attached} are running and
  have a controlling terminal.  If the session runs in multiuser mode,
  it is marked @samp{multi}.  Sessions marked as @samp{unreachable} either
-@@ -410,14 +411,15 @@
+@@ -412,14 +413,15 @@
  when only one @code{screen} is detached. Otherwise lists available sessions.
  
  @item -RR

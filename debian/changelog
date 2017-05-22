@@ -1,3 +1,10 @@
+screen (4.5.0-6) UNRELEASED; urgency=medium
+
+  * Cherry-pick c14e05e7 to fix -L parsing regression. (Closes: #863095)
+    + Refresh line-numbers in 80_session_creation_docs.patch.
+
+ -- Axel Beckert <abe@debian.org>  Tue, 23 May 2017 00:00:34 +0200
+
 screen (4.5.0-5) unstable; urgency=low
 
   * Replace all occurrences of /var/run/ in packaging with /run/. (Closes:
