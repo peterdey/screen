@@ -1,4 +1,4 @@
-screen (4.5.1-4) UNRELEASED; urgency=low
+screen (4.5.1-4) unstable; urgency=low
 
   * Upload to unstable again.
   * Merge 4.5.0-4 upload into master branch.
@@ -6,7 +6,7 @@ screen (4.5.1-4) UNRELEASED; urgency=low
       it to 64-fix-garbage-on-serial-terminal.patch
   * Declare compliance with Debian Policy 4.0.0. (No changes needed.)
 
- -- Axel Beckert <abe@debian.org>  Mon, 19 Jun 2017 00:33:00 +0200
+ -- Axel Beckert <abe@debian.org>  Mon, 19 Jun 2017 00:48:02 +0200
 
 screen (4.5.0-4) unstable; urgency=low
 
