@@ -1,10 +1,11 @@
 screen (4.5.1-4) UNRELEASED; urgency=low
 
+  * Upload to unstable again.
   * Merge 4.5.0-4 upload into master branch.
     + Refresh 63-fix-garbage-on-serial-terminal.patch and renumber/rename
       it to 64-fix-garbage-on-serial-terminal.patch
 
- -- Axel Beckert <abe@debian.org>  Wed, 22 Mar 2017 23:40:25 +0100
+ -- Axel Beckert <abe@debian.org>  Mon, 19 Jun 2017 00:33:00 +0200
 
 screen (4.5.0-4) unstable; urgency=low
 
