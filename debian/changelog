@@ -6,6 +6,7 @@ screen (4.6.0-1) UNRELEASED; urgency=medium
     + Drop 64-fix-garbage-on-serial-terminal.patch, applied upstream.
     + Refresh patches where necessary.
   * Retroactively mention #355942 in 4.5.1-1's changelog entry.
+  * Add patch to fix spelling errors found by lintian.
 
  -- Axel Beckert <abe@debian.org>  Wed, 28 Jun 2017 22:31:55 +0200
 
