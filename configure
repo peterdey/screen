@@ -4695,36 +4695,7 @@ rm -f /tmp/conftest*
 fi
 
 
-if test -n "$fifo"; then
-  if test -n "$sock"; then
-    if test -n "$nore"; then
-      echo "- hmmm... better take the fifos" 1>&6
 
-      $as_echo "#define NAMEDPIPE 1" >>confdefs.h
-
-    elif test -n "$fifobr"; then
-      echo "- as your fifos are broken lets use the sockets." 1>&6
-
-    else
-      echo "- both sockets and fifos usable. let's take sockets." 1>&6
-
-    fi
-  else
-    echo "- using named pipes" 1>&6
-
-    $as_echo "#define NAMEDPIPE 1" >>confdefs.h
-
-  fi
-elif test -n "$sock"; then
-  echo "- using unix-domain sockets" 1>&6
-
-else
-  as_fn_error $? "you have neither usable sockets nor usable pipes -> no screen" "$LINENO" 5
-fi
-
-
-{ $as_echo "$as_me:${as_lineno-$LINENO}: checking select return value..." >&5
-$as_echo "$as_me: checking select return value..." >&6;}
 if test "$cross_compiling" = yes; then :
   { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 $as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
@@ -4747,14 +4718,10 @@ else
 
 char *nam = "/tmp/conftest$$";
 
-#ifdef NAMEDPIPE
-
 #ifndef O_NONBLOCK
 #define O_NONBLOCK O_NDELAY
-#endif
 #ifndef S_IFIFO
 #define S_IFIFO 0010000
-#endif
 
 
 main()
