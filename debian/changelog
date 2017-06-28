@@ -5,6 +5,7 @@ screen (4.6.0-1) UNRELEASED; urgency=medium
     + Drop 62-fix-texinfo-syntax-error.patch, fixed differently.
     + Drop 64-fix-garbage-on-serial-terminal.patch, applied upstream.
     + Refresh patches where necessary.
+  * Retroactively mention #355942 in 4.5.1-1's changelog entry.
 
  -- Axel Beckert <abe@debian.org>  Wed, 28 Jun 2017 22:31:55 +0200
 
@@ -59,7 +60,7 @@ screen (4.5.1-1) experimental; urgency=low
   * Change Build-Conflicts against libutempter-dev to Build-Depends and
     patch configure.ac to sport a --enable-utempter switch.
   * Enable libutempter in normal build, stay with setgid utmp for udeb.
-    (Closes: #819781)
+    (Closes: #819781, #355942)
 
  -- Axel Beckert <abe@debian.org>  Sun, 05 Mar 2017 02:59:04 +0100
 
