@@ -2,6 +2,7 @@ screen (4.6.0-1) UNRELEASED; urgency=medium
 
   * New upstream release.
     + Supports many more baud rates, including 1500000. (Closes: #860910)
+    + Updates Unicode wide tables to 9.0. (Closes: #846396)
     + Drop 62-fix-texinfo-syntax-error.patch, fixed differently.
     + Drop 64-fix-garbage-on-serial-terminal.patch, applied upstream.
     + Refresh patches where necessary.
