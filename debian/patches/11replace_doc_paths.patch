@@ -22,7 +22,7 @@ Forwarded: not-needed
  This can also be defined through the \*Qdeflogin\*U .screenrc command.
  .TP 5
  .BR \-ls " [" \fImatch ]
-@@ -640,7 +640,7 @@
+@@ -712,7 +712,7 @@
  
  .SH CUSTOMIZATION
  The \*Qsocket directory\*U defaults either to $HOME/.screen or simply to
@@ -31,7 +31,7 @@ Forwarded: not-needed
  .I screen
  is installed setuid-root, then the administrator
  should compile
-@@ -653,7 +653,7 @@
+@@ -725,7 +725,7 @@
  When
  .I screen
  is invoked, it executes initialization commands from the files
@@ -40,7 +40,7 @@ Forwarded: not-needed
  \*Q.screenrc\*U in the user's home directory. These are the \*Qprogrammer's
  defaults\*U that can be overridden in the following ways: for the
  global screenrc file 
-@@ -1888,7 +1888,7 @@
+@@ -1960,7 +1960,7 @@
  The echo command may be used to annoy 
  .I screen
  users with a 'message of the
@@ -49,7 +49,7 @@ Forwarded: not-needed
  The option \*Q\-n\*U may be used to suppress the line feed.
  See also \*Qsleep\*U.
  Echo is also useful for online checking of environment variables.
-@@ -4921,14 +4921,14 @@
+@@ -5017,14 +5017,14 @@
  .I screen
  distribution package for private and global initialization files.
  .IP $SYSSCREENRC 
@@ -67,7 +67,7 @@ Forwarded: not-needed
  Socket directories (default)
  .IP /usr/tmp/screens/S\-<login>
  Alternate socket directories.
-@@ -4947,7 +4947,7 @@
+@@ -5043,7 +5043,7 @@
  or
  .IP /etc/termcap
  Terminal capability databases
@@ -76,7 +76,7 @@ Forwarded: not-needed
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5068,9 +5068,9 @@
+@@ -5165,9 +5165,9 @@
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.

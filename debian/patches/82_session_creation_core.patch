@@ -16,7 +16,7 @@ Forwarded: not-yet
 
 --- a/socket.c
 +++ b/socket.c
-@@ -135,16 +135,18 @@
+@@ -137,16 +137,18 @@
    int sdirlen;
    int  matchlen = 0;
    char *name, *n;
@@ -38,7 +38,7 @@ Forwarded: not-yet
  
    if (match)
      {
-@@ -170,7 +172,7 @@
+@@ -172,7 +174,7 @@
    if ((dirp = opendir(SockPath)) == 0)
      Panic(errno, "Cannot opendir %s", SockPath);
  
@@ -47,7 +47,7 @@ Forwarded: not-yet
    slisttail = &slist;
    while ((dp = readdir(dirp)))
      {
-@@ -265,13 +267,16 @@
+@@ -255,13 +257,16 @@
        debug("  store it.\n");
        if ((sent = (struct sent *)malloc(sizeof(struct sent))) == 0)
  	continue;
@@ -62,12 +62,12 @@ Forwarded: not-yet
        *slisttail = sent;
 -      slisttail = &sent->next;
        nfound++;
--      sockfd = MakeClientSocket(0);
-+      sent->fd = sockfd = MakeClientSocket(0);
+-      sockfd = MakeClientSocket(0, *is_sock);
++      sent->fd = sockfd = MakeClientSocket(0, *is_sock);
  #ifdef USE_SETEUID
        /* MakeClientSocket sets ids back to eff */
        xseteuid(real_uid);
-@@ -336,12 +341,17 @@
+@@ -326,12 +331,17 @@
        ngood++;
        if (cmatch)
  	nperfect++;
@@ -90,7 +90,7 @@ Forwarded: not-yet
  	  debug("  taken.\n");
  	}
        else
-@@ -369,36 +379,27 @@
+@@ -359,36 +369,27 @@
  	}
        for (sent = slist; sent; sent = sent->next)
  	{
@@ -145,7 +145,7 @@ Forwarded: not-yet
  	}
      }
    if (ndead && !quietflag)
-@@ -409,10 +410,10 @@
+@@ -399,10 +400,10 @@
        else
          Msg(0, m, ndead > 1 ? "s" : "", ndead > 1 ? "" : "es");	/* other args for nethack */
      }

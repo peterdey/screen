@@ -9,9 +9,7 @@
 58-show-encoding-hardstatus.patch
 60-screen-4.2.1-debian4.1.0-compatibility.patch
 61-default-PATH_MAX-if-undefined-for-hurd.patch
-62-fix-texinfo-syntax-error.patch
 63-add-utempter-switch.patch
-64-fix-garbage-on-serial-terminal.patch
 # 80-99: experimental patches, new features etc.
 80_session_creation_docs.patch
 81_session_creation_util.patch

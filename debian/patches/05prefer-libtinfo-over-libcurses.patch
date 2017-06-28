@@ -11,11 +11,9 @@ dependency on systems where ncurses is built with "--with-termlib".
  configure.ac | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/configure.ac b/configure.ac
-index ffe2e37..ccebe56 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -657,6 +657,9 @@ dnl
+@@ -631,6 +631,9 @@
  AC_CHECKING(for tgetent)
  AC_TRY_LINK(,tgetent((char *)0, (char *)0);,,
  olibs="$LIBS"
@@ -25,7 +23,7 @@ index ffe2e37..ccebe56 100644
  LIBS="-lcurses $olibs"
  AC_CHECKING(libcurses)
  AC_TRY_LINK(,[
-@@ -681,9 +684,6 @@ AC_TRY_LINK(,tgetent((char *)0, (char *)0);,,
+@@ -655,9 +658,6 @@
  LIBS="-lncurses $olibs"
  AC_CHECKING(libncurses)
  AC_TRY_LINK(,tgetent((char *)0, (char *)0);,,
@@ -35,6 +33,3 @@ index ffe2e37..ccebe56 100644
  AC_MSG_ERROR(!!! no tgetent - no screen)))))))))
  
  AC_TRY_RUN([
--- 
-2.8.0.rc3
-

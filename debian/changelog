@@ -1,3 +1,13 @@
+screen (4.6.0-1) UNRELEASED; urgency=medium
+
+  * New upstream release.
+    + Supports many more baud rates, including 1500000. (Closes: #860910)
+    + Drop 62-fix-texinfo-syntax-error.patch, fixed differently.
+    + Drop 64-fix-garbage-on-serial-terminal.patch, applied upstream.
+    + Refresh patches where necessary.
+
+ -- Axel Beckert <abe@debian.org>  Wed, 28 Jun 2017 22:31:55 +0200
+
 screen (4.5.1-4) unstable; urgency=low
 
   * Upload to unstable again.

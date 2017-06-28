@@ -5,7 +5,7 @@ Bug-Debian: https://bugs.debian.org/819781
 
 --- a/configure.ac
 +++ b/configure.ac
-@@ -867,6 +867,8 @@
+@@ -841,6 +841,8 @@
  ],
  [int x = DEAD_PROCESS; pututline((struct utmp *)0); getutent();], AC_DEFINE(GETUTENT), LIBS="$olibs")
  )
@@ -14,7 +14,7 @@ Bug-Debian: https://bugs.debian.org/819781
  AC_CHECKING(ut_host)
  AC_TRY_COMPILE([
  #include <time.h>
-@@ -883,6 +885,7 @@
+@@ -857,6 +859,7 @@
    AC_DEFINE(HAVE_UTEMPTER)
    LIBS="$LIBS -lutempter"
  fi
