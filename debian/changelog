@@ -1,4 +1,4 @@
-screen (4.6.0-1) UNRELEASED; urgency=medium
+screen (4.6.0-1) experimental; urgency=low
 
   * New upstream release.
     + Supports many more baud rates, including 1500000. (Closes: #860910)
@@ -9,7 +9,7 @@ screen (4.6.0-1) UNRELEASED; urgency=medium
   * Retroactively mention #355942 in 4.5.1-1's changelog entry.
   * Add patch to fix spelling errors found by lintian.
 
- -- Axel Beckert <abe@debian.org>  Wed, 28 Jun 2017 22:31:55 +0200
+ -- Axel Beckert <abe@debian.org>  Thu, 29 Jun 2017 00:10:57 +0200
 
 screen (4.5.1-4) unstable; urgency=low
 
