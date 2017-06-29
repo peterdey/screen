@@ -1,8 +1,15 @@
+screen (4.6.0-2) UNRELEASED; urgency=low
+
+  * Mention Ubuntu bug reports fixed by 4.6.0 in previous changelog entry.
+
+ -- Axel Beckert <abe@debian.org>  Thu, 29 Jun 2017 08:51:10 +0200
+
 screen (4.6.0-1) experimental; urgency=low
 
   * New upstream release.
     + Supports many more baud rates, including 1500000. (Closes: #860910)
     + Updates Unicode wide tables to 9.0. (Closes: #846396)
+    + Makes "get ttyname" work inside containers. (LP: #1669578)
     + Drop 62-fix-texinfo-syntax-error.patch, fixed differently.
     + Drop 64-fix-garbage-on-serial-terminal.patch, applied upstream.
     + Refresh patches where necessary.
