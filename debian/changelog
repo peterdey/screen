@@ -1,14 +1,15 @@
-screen (4.6.1-1) UNRELEASED; urgency=low
+screen (4.6.1-1) unstable; urgency=low
 
   * Import upstream version 4.6.1
     + Refresh 58-show-encoding-hardstatus.patch.
+    + Upstream bugfix release: upload to unstable again.
   * Mention Ubuntu bug reports fixed by 4.6.0 in previous changelog entry.
   * Merge 4.5.0-4 changes into 4.5.1-4 changelog entry instead of having
     them as their own an out-of-order changelog entry. Unconfuses the BTS
     (c.f. #355942) and probably also some users. Thanks to Guillem Jover
     for the discussion and idea.
 
- -- Axel Beckert <abe@debian.org>  Mon, 10 Jul 2017 22:44:20 +0200
+ -- Axel Beckert <abe@debian.org>  Mon, 10 Jul 2017 23:54:35 +0200
 
 screen (4.6.0-1) experimental; urgency=low
 
