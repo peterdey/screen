@@ -138,4 +138,42 @@ A:
 ] chmod 1777 /run/screen
 ] rm /etc/tmpfiles.d/screen-cleanup.conf
 
- -- Axel Beckert <abe@debian.org>, Sun,  5 Mar 2017 18:21:43 +0100
+
+Q: When I'm using ssh from inside screen, I get the error message
+   "Error opening terminal: screen.xterm-256color." or similar.
+
+A: The TERM variable inside a screen session (which is then passed to
+   the remote shell by ssh) depends on two things:
+
+   1. Availability of of specific termcap entries locally.
+   2. Value of the TERM variable when the session was started.
+
+   To avoid this error message, the best way is to start a new screen
+   session under a different circumstances, but there are also ways
+   without starting a new sessions. You have several options:
+
+   Without starting a new screen session:
+
+   * Start ssh with "env TERM=screen-256color ssh".
+
+   * Install ncurses-term on  the remote machine and then  start a new
+     ssh session. (Might help, depending on the remote distribution.)
+
+   Exiting the current screen session, change one of the following and
+   start a new screen session:
+
+   * Add "term screen-256color" to ~/.screenrc or /etc/screenrc on
+     your local machine.
+
+   * Start the new screen session with "env TERM=xterm screen".
+
+   * Start the new screen session with "screen -T screen-256color".
+
+   * Uninstall ncurses-term locally and then start a new screen
+     session. (Might help, depending on the remote distribution.)
+
+   If "screen-256color" is not available on the remote distribution
+   either, especially if it's not a recent release, try just "screen"
+   instead of "screen-256color".
+
+ -- Axel Beckert <abe@debian.org>, Sun, 16 Jul 2017 23:19:38 +0200
