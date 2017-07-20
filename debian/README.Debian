@@ -149,7 +149,7 @@ A: The TERM variable inside a screen session (which is then passed to
    2. Value of the TERM variable when the session was started.
 
    To avoid this error message, the best way is to start a new screen
-   session under a different circumstances, but there are also ways
+   session under different terminal settings, but there are also ways
    without starting a new sessions. You have several options:
 
    Without starting a new screen session:
@@ -176,4 +176,7 @@ A: The TERM variable inside a screen session (which is then passed to
    either, especially if it's not a recent release, try just "screen"
    instead of "screen-256color".
 
- -- Axel Beckert <abe@debian.org>, Sun, 16 Jul 2017 23:19:38 +0200
+   See https://bugs.debian.org/854414 for a thorough discussion on
+   this topic.
+
+ -- Axel Beckert <abe@debian.org>, Thu, 20 Jul 2017 23:54:05 +0200
