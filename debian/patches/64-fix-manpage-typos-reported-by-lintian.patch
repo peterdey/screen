@@ -42,8 +42,26 @@ Forwarded: not-yet
  .IP
  \fB/\fP \fIVi\fP-like search forward.
  .IP
+@@ -3093,7 +3093,7 @@
+ .I screen
+ will prompt for how you would like to resize the current region.
+ 
+-See \*Qfocusminsize\*U if you want to restrict the minimun size a region
++See \*Qfocusminsize\*U if you want to restrict the minimum size a region
+ can have.
+ .RE
+ .RE
 --- a/doc/screen.texinfo
 +++ b/doc/screen.texinfo
+@@ -2211,7 +2211,7 @@
+ Without any arguments, @code{screen} will prompt for how you would
+ like to resize the current region.
+ 
+-See @code{focusminsize} if you want to restrict the minimun size a region can have.
++See @code{focusminsize} if you want to restrict the minimum size a region can have.
+ 
+ @end deffn
+ 
 @@ -3689,7 +3689,7 @@
  
  @noindent
