@@ -40,7 +40,7 @@ Forwarded: not-needed
  \*Q.screenrc\*U in the user's home directory. These are the \*Qprogrammer's
  defaults\*U that can be overridden in the following ways: for the
  global screenrc file 
-@@ -1960,7 +1960,7 @@
+@@ -1953,7 +1953,7 @@
  The echo command may be used to annoy 
  .I screen
  users with a 'message of the
@@ -49,7 +49,7 @@ Forwarded: not-needed
  The option \*Q\-n\*U may be used to suppress the line feed.
  See also \*Qsleep\*U.
  Echo is also useful for online checking of environment variables.
-@@ -5017,14 +5017,14 @@
+@@ -5087,14 +5087,14 @@
  .I screen
  distribution package for private and global initialization files.
  .IP $SYSSCREENRC 
@@ -67,7 +67,7 @@ Forwarded: not-needed
  Socket directories (default)
  .IP /usr/tmp/screens/S\-<login>
  Alternate socket directories.
-@@ -5043,7 +5043,7 @@
+@@ -5113,7 +5113,7 @@
  or
  .IP /etc/termcap
  Terminal capability databases
@@ -76,7 +76,7 @@ Forwarded: not-needed
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5165,9 +5165,9 @@
+@@ -5235,9 +5235,9 @@
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.
@@ -117,7 +117,7 @@ Forwarded: not-needed
  following ways:
  For the global screenrc file @code{screen} searches for the environment
  variable @code{$SYSSCREENRC} (this override feature may be disabled at
-@@ -1090,7 +1090,7 @@
+@@ -1088,7 +1088,7 @@
  @item logfile @var{filename}
  Place where to collect logfiles.  @xref{Log}.
  @item login [@var{state}]
@@ -126,7 +126,7 @@ Forwarded: not-needed
  @item logtstamp [@var{state}]
  Configure logfile time-stamps.  @xref{Log}.
  @item mapdefault
-@@ -2338,7 +2338,7 @@
+@@ -2404,7 +2404,7 @@
  * Naming Windows::		Control the name of the window
  * Console::			See the host's console messages
  * Kill::                        Destroy an unwanted window
@@ -135,7 +135,7 @@ Forwarded: not-needed
  * Mode::                        Control the file mode of the pty
  * Monitor::                     Watch for activity or inactivity in a window
  * Windows::			List the active windows
-@@ -2547,7 +2547,7 @@
+@@ -2613,7 +2613,7 @@
  @kindex L
  @deffn Command login [state]
  (@kbd{C-a L})@*
@@ -144,7 +144,7 @@ Forwarded: not-needed
  This controls whether or not the window is @dfn{logged in}.  In addition
  to this toggle, it is convenient to have ``log in'' and ``log out''
  keys.  For instance, @code{bind I login on} and @code{bind O 
-@@ -5738,17 +5738,17 @@
+@@ -5802,17 +5802,17 @@
  global initialization files.
  
  @item @code{$SYSSCREENRC}
@@ -165,7 +165,7 @@ Forwarded: not-needed
  Socket directories (default)
  
  @item /usr/tmp/screens/S-@var{login}
-@@ -5771,7 +5771,7 @@
+@@ -5835,7 +5835,7 @@
  @itemx /etc/termcap
  Terminal capability databases
  
@@ -174,7 +174,7 @@ Forwarded: not-needed
  Login records
  
  @item @code{$LOCKPRG}
-@@ -5881,10 +5881,10 @@
+@@ -5945,10 +5945,10 @@
  in order to be able to
  correctly change the owner of the tty device file for each window.
  Special permission may also be required to write the file
@@ -187,7 +187,7 @@ Forwarded: not-needed
  with SIGKILL.  This will cause some programs (like "w" or "rwho") to
  advertise that a user is logged on who really isn't.
  
-@@ -5964,7 +5964,7 @@
+@@ -6028,7 +6028,7 @@
  @cindex socket directory
  
  The socket directory defaults either to @file{$HOME/.screen} or simply to 

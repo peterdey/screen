@@ -44,7 +44,7 @@ Forwarded: not-yet
  .IP
 --- a/doc/screen.texinfo
 +++ b/doc/screen.texinfo
-@@ -3623,7 +3623,7 @@
+@@ -3689,7 +3689,7 @@
  
  @noindent
  @kbd{f}/@kbd{F}, @kbd{t}/@kbd{T} move the cursor forward/backward to the 

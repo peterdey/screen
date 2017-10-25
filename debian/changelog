@@ -1,3 +1,10 @@
+screen (4.6.2-1) UNRELEASED; urgency=medium
+
+  * Import new upstream release.
+    + Refresh patches where necessary.
+
+ -- Axel Beckert <abe@debian.org>  Wed, 25 Oct 2017 19:28:31 +0200
+
 screen (4.6.1-2) unstable; urgency=medium
 
   * Document possible solutions for issues where ssh sessions from inside
