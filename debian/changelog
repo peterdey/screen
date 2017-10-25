@@ -7,6 +7,8 @@ screen (4.6.1-2) UNRELEASED; urgency=medium
     + Drop no more needed "Priority: extra" header from screen-udeb.
   * Fix duplicate word in README.Debian. Thanks Lintian!
   * Drop no more needed "Testsuite: autopkgtest" header.
+  * debian/upstream/metadate: Use HTTPS for git.savannah.gnu.org URLs.
+  * debian/patches/52fix_screen_utf8_nfd.patch: Use HTTPS URL for Origin.
 
  -- Axel Beckert <abe@debian.org>  Sun, 16 Jul 2017 23:21:07 +0200
 
