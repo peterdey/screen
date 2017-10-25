@@ -5,6 +5,7 @@ screen (4.6.1-2) UNRELEASED; urgency=medium
     remote machine. (Closes: #854414)
   * Declare compliance with Debian Policy 4.1.1.
     + Drop no more needed "Priority: extra" header from screen-udeb.
+  * Fix duplicate word in README.Debian. Thanks Lintian!
 
  -- Axel Beckert <abe@debian.org>  Sun, 16 Jul 2017 23:21:07 +0200
 

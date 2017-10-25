@@ -145,7 +145,7 @@ Q: When I'm using ssh from inside screen, I get the error message
 A: The TERM variable inside a screen session (which is then passed to
    the remote shell by ssh) depends on two things:
 
-   1. Availability of of specific termcap entries locally.
+   1. Availability of specific termcap entries locally.
    2. Value of the TERM variable when the session was started.
 
    To avoid this error message, the best way is to start a new screen
