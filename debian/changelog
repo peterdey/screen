@@ -1,11 +1,11 @@
-screen (4.6.2-1) UNRELEASED; urgency=medium
+screen (4.6.2-1) unstable; urgency=medium
 
   * Import new upstream release.
     + Refresh patches where necessary.
     + Add fixes for new typos found by Lintian to
       debian/patches/64-fix-manpage-typos-reported-by-lintian.patch.
 
- -- Axel Beckert <abe@debian.org>  Wed, 25 Oct 2017 19:28:31 +0200
+ -- Axel Beckert <abe@debian.org>  Wed, 25 Oct 2017 19:48:01 +0200
 
 screen (4.6.1-2) unstable; urgency=medium
 
