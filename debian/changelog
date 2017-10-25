@@ -3,6 +3,8 @@ screen (4.6.1-2) UNRELEASED; urgency=medium
   * Document possible solutions for issues where ssh sessions from inside
     screen do not work properly due to missing terminal definitions on the
     remote machine. (Closes: #854414)
+  * Declare compliance with Debian Policy 4.1.1.
+    + Drop no more needed "Priority: extra" header from screen-udeb.
 
  -- Axel Beckert <abe@debian.org>  Sun, 16 Jul 2017 23:21:07 +0200
 

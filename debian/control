@@ -3,7 +3,7 @@ Section: misc
 Priority: standard
 Maintainer: Axel Beckert <abe@debian.org>
 Uploaders: Antti Järvinen <antti.jarvinen@katiska.org>
-Standards-Version: 4.0.0
+Standards-Version: 4.1.1
 Build-Depends: debhelper (>= 10~),
                dpkg-dev (>= 1.16.1~),
                libncursesw5-dev (>= 6.0+20160319-2~),
@@ -37,7 +37,6 @@ Package: screen-udeb
 Architecture: any
 Section: debian-installer
 Package-Type: udeb
-Priority: extra
 Depends: ${misc:Depends},
          ${shlibs:Depends}
 Description: terminal multiplexer with VT100/ANSI terminal emulation - udeb
