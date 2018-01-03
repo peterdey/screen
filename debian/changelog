@@ -2,6 +2,9 @@ screen (4.6.2-2) UNRELEASED; urgency=medium
 
   * Remove trailing whitespace from ancient debian/changelog entries.
   * Declare compliance with Debian Policy 4.1.3. (No changes needed.)
+  * Bump debhelper compatibility level to 11.
+    + Update versioned debhelper build-dependency accordingly.
+    + Replace dh_systemd_enable override by a dh_installsystemd override.
 
  -- Axel Beckert <abe@debian.org>  Fri, 27 Oct 2017 21:31:04 +0200
 
