@@ -5,6 +5,8 @@ screen (4.6.2-2) UNRELEASED; urgency=medium
   * Bump debhelper compatibility level to 11.
     + Update versioned debhelper build-dependency accordingly.
     + Replace dh_systemd_enable override by a dh_installsystemd override.
+  * Drop "Build-Conflicts: libelf-dev". Having libelf-dev installed no
+    more causes screen to FTBFS.
 
  -- Axel Beckert <abe@debian.org>  Fri, 27 Oct 2017 21:31:04 +0200
 
