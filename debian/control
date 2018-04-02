@@ -13,6 +13,7 @@ Build-Depends: debhelper (>= 11~),
 Homepage: https://savannah.gnu.org/projects/screen
 Vcs-Git: https://anonscm.debian.org/git/collab-maint/screen.git
 Vcs-Browser: https://anonscm.debian.org/cgit/collab-maint/screen.git
+Rules-Requires-Root: binary-targets
 
 Package: screen
 Architecture: any
