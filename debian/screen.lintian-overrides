@@ -14,7 +14,7 @@ screen: hyphen-used-as-minus-sign usr/share/man/man1/screen.1.gz:833
 # debian/postrm. See https://bugs.debian.org/740301 and
 # https://bugs.launchpad.net/bugs/1462692 for the context of this
 # implementation.
-screen: systemd-no-service-for-init-rcS-script screen-cleanup
+screen: missing-systemd-service-for-init.d-rcS-script screen-cleanup
 
 # False positive, it's user and group
 screen: spelling-error-in-readme-debian root root (duplicate word) root

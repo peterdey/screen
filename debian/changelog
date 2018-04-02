@@ -8,6 +8,7 @@ screen (4.6.2-2) UNRELEASED; urgency=medium
   * Drop "Build-Conflicts: libelf-dev". Having libelf-dev installed no
     more causes screen to FTBFS.
   * Declare "Rules-Requires-Root: binary-targets". Thanks Lintian!
+  * Update screen.lintian-overrides wrt. to renamed lintian tag.
 
  -- Axel Beckert <abe@debian.org>  Fri, 27 Oct 2017 21:31:04 +0200
 
