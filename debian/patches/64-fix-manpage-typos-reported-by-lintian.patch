@@ -42,6 +42,15 @@ Forwarded: not-yet
  .IP
  \fB/\fP \fIVi\fP-like search forward.
  .IP
+@@ -2161,7 +2161,7 @@
+ This forces any currently selected region to be automatically
+ resized at least a certain \fIwidth\fP and \fIheight\fP. All
+ other surrounding regions will be resized in order to accommodate.
+-This constraint follows everytime the \*Qfocus\*U command is
++This constraint follows every time the \*Qfocus\*U command is
+ used. The \*Qresize\*U command can be used to increase either
+ dimension of a region, but never below what is set with
+ \*Qfocusminsize\*U. The underscore `_' is a synonym for
 @@ -3093,7 +3093,7 @@
  .I screen
  will prompt for how you would like to resize the current region.
