@@ -9,6 +9,7 @@ screen (4.6.2-2) UNRELEASED; urgency=medium
     more causes screen to FTBFS.
   * Declare "Rules-Requires-Root: binary-targets". Thanks Lintian!
   * Update screen.lintian-overrides wrt. to renamed lintian tag.
+  * Update Vcs-* headers for move to Salsa.
 
  -- Axel Beckert <abe@debian.org>  Fri, 27 Oct 2017 21:31:04 +0200
 
