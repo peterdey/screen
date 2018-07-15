@@ -11,7 +11,9 @@
 61-default-PATH_MAX-if-undefined-for-hurd.patch
 63-add-utempter-switch.patch
 64-fix-manpage-typos-reported-by-lintian.patch
-# 80-99: experimental patches, new features etc.
+# 80-89: experimental patches, new features etc.
 80_session_creation_docs.patch
 81_session_creation_util.patch
 82_session_creation_core.patch
+# 90-99: (more or less) cherry-picked from upstream
+90_cherrypick-d340b02c_do-not-liunk-against-libelf.patch
