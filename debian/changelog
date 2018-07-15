@@ -1,11 +1,11 @@
-screen (4.6.2-3) UNRELEASED; urgency=medium
+screen (4.6.2-3) unstable; urgency=medium
 
   * Cherry-pick upstream commit d340b02c to stop linking against libelf if
     available.  This upstream commit is from 2014, but accidentally has
     been reverted upstream in 2015 while configure.in was renamed to
     configure.ac.  (Closes: #903818)
 
- -- Axel Beckert <abe@debian.org>  Sun, 15 Jul 2018 13:16:33 +0200
+ -- Axel Beckert <abe@debian.org>  Sun, 15 Jul 2018 14:11:39 +0200
 
 screen (4.6.2-2) unstable; urgency=medium
 
