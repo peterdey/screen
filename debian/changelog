@@ -3,6 +3,10 @@ screen (4.6.2-4) UNRELEASED; urgency=medium
   * Add a bug script to answer the most common questions to screen bug
     reports automatically.
   * Follow lintian tag renaming in lintian overrides.
+  * Override init.d-script-does-not-source-init-functions for
+    screen-cleanup, too. Its function on the systemd side is covered by
+    /etc/tmpfiles.d/screen-cleanup.conf and
+    /lib/systemd/system/screen-cleanup.service.
 
  -- Axel Beckert <abe@debian.org>  Thu, 23 May 2019 14:01:14 +0200
 
