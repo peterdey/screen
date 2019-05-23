@@ -1,3 +1,10 @@
+screen (4.6.2-4) UNRELEASED; urgency=medium
+
+  * Add a bug script to answer the most common questions to screen bug
+    reports automatically.
+
+ -- Axel Beckert <abe@debian.org>  Thu, 23 May 2019 14:01:14 +0200
+
 screen (4.6.2-3) unstable; urgency=medium
 
   * Cherry-pick upstream commit d340b02c to stop linking against libelf if
