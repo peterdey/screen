@@ -2,7 +2,7 @@
 screen: possibly-insecure-handling-of-tmp-files-in-maintainer-script preinst:8
 
 # There is no status, it's just for cleaning up.
-screen: init.d-script-does-not-implement-optional-option etc/init.d/screen-cleanup status
+screen: init.d-script-does-not-implement-status-option etc/init.d/screen-cleanup
 
 # hyphen-used-as-minus-sign false positives
 # "'$'-character"
