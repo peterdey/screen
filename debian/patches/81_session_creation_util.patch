@@ -15,7 +15,7 @@ Forwarded: not-yet
 
 --- a/extern.h
 +++ b/extern.h
-@@ -393,6 +393,8 @@
+@@ -394,6 +394,8 @@
  #else
  extern int   xsnprintf __P(());
  #endif

@@ -13,7 +13,7 @@ dependency on systems where ncurses is built with "--with-termlib".
 
 --- a/configure.ac
 +++ b/configure.ac
-@@ -631,6 +631,9 @@
+@@ -623,6 +623,9 @@
  AC_CHECKING(for tgetent)
  AC_TRY_LINK(,tgetent((char *)0, (char *)0);,,
  olibs="$LIBS"
@@ -23,7 +23,7 @@ dependency on systems where ncurses is built with "--with-termlib".
  LIBS="-lcurses $olibs"
  AC_CHECKING(libcurses)
  AC_TRY_LINK(,[
-@@ -655,9 +658,6 @@
+@@ -647,9 +650,6 @@
  LIBS="-lncurses $olibs"
  AC_CHECKING(libncurses)
  AC_TRY_LINK(,tgetent((char *)0, (char *)0);,,

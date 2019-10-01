@@ -44,7 +44,7 @@ Forwarded: not-yet
  sets the default shell to the program specified, instead of the value
 --- a/doc/screen.texinfo
 +++ b/doc/screen.texinfo
-@@ -320,7 +320,8 @@
+@@ -321,7 +321,8 @@
  @itemx -list [@var{match}]
  Do not start @code{screen}, but instead print a list of session
  identification strings (usually of the form @var{pid.tty.host};
@@ -54,7 +54,7 @@ Forwarded: not-yet
  with @code{screen -r}.  Those marked @samp{attached} are running and
  have a controlling terminal.  If the session runs in multiuser mode,
  it is marked @samp{multi}.  Sessions marked as @samp{unreachable} either
-@@ -414,14 +415,15 @@
+@@ -415,14 +416,15 @@
  when only one @code{screen} is detached. Otherwise lists available sessions.
  
  @item -RR
