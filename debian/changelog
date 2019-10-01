@@ -12,6 +12,9 @@ screen (4.7.0-4) UNRELEASED; urgency=medium
   * Import new upstream release 4.7.0.
     + Drop 90_cherrypick-d340b02c_do-not-liunk-against-libelf.patch.
     + Refresh remaining patches as necessary.
+    + Updates Unicode support to 12.1.0. (Closes: #882340)
+    + Fixes cross-compilation support. (Closes: #917627)
+    + Adds support for SGR (1006) mouse mode. (Closes: #850962)
 
  -- Axel Beckert <abe@debian.org>  Thu, 23 May 2019 14:01:14 +0200
 
