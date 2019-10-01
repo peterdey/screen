@@ -1311,7 +1311,7 @@ Optional Features:
   --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
   --disable-socket-dir    disable system wide socket-dir and use ~/.screen instead
   --enable-pam            enable PAM support
-  --enable-use-locale         use localized month/day names
+  --enable-use-locale     use localized month/day names (default: yes)
   --enable-telnet         enable builtin telnet
   --enable-colors256      enable support for 256 colors
   --enable-rxvt_osc       enable support for rxvt OSC codes
@@ -3658,86 +3658,6 @@ $as_echo "$ac_cv_safe_to_define___extensions__" >&6; }
 
 
 
-if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
-else
-  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-main(){exit(0);}
-_ACEOF
-if ac_fn_c_try_run "$LINENO"; then :
-
-else
-
-if test $CC != cc ; then
-echo "Your $CC failed - restarting with CC=cc" 1>&6
-
-echo "" 1>&6
-
-CC=cc
-export CC
-exec $0 $configure_args
-fi
-
-fi
-rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
-  conftest.$ac_objext conftest.beam conftest.$ac_ext
-fi
-
-
-if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
-else
-  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-main(){exit(0);}
-_ACEOF
-if ac_fn_c_try_run "$LINENO"; then :
-
-else
-  exec 5>&2
-eval $ac_link
-echo "CC=$CC; CFLAGS=$CFLAGS; LIBS=$LIBS;" 1>&6
-
-echo "$ac_compile" 1>&6
-
-as_fn_error $? "Can't run the compiler - sorry" "$LINENO" 5
-fi
-rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
-  conftest.$ac_objext conftest.beam conftest.$ac_ext
-fi
-
-
-if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
-else
-  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-
-main()
-{
-  int __something_strange_();
-  __something_strange_(0);
-}
-
-_ACEOF
-if ac_fn_c_try_run "$LINENO"; then :
-  as_fn_error $? "Your compiler does not set the exit status - sorry" "$LINENO" 5
-fi
-rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
-  conftest.$ac_objext conftest.beam conftest.$ac_ext
-fi
-
-
 for ac_prog in gawk mawk nawk awk
 do
   # Extract the first word of "$ac_prog", so it can be a program name with args.
@@ -3950,17 +3870,18 @@ fi
 
 
 
-if test -n "$ISC"; then
+if test "$cross_compiling" = no && test -n "$ISC" ; then
   $as_echo "#define ISC 1" >>confdefs.h
  LIBS="$LIBS -linet"
 fi
 
 
-if test -f /sysV68 ; then
+if test "$cross_compiling" = no && test -f /sysV68 ; then
 $as_echo "#define sysV68 1" >>confdefs.h
 
 fi
 
+if test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for MIPS..." >&5
 $as_echo "$as_me: checking for MIPS..." >&6;}
 if test -f /lib/libmld.a || test -f /usr/lib/libmld.a || test -f /usr/lib/cmplrs/cc/libmld.a; then
@@ -4030,6 +3951,7 @@ rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
 fi
 fi
+fi
 
 
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for Ultrix..." >&5
@@ -4037,18 +3959,18 @@ $as_echo "$as_me: checking for Ultrix..." >&6;}
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #if defined(ultrix) || defined(__ultrix)
-   yes;
+   YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   ULTRIX=1
 fi
 rm -f conftest*
 
 
-if test -f /usr/lib/libpyr.a ; then
+if test "$cross_compiling" = no && test -f /usr/lib/libpyr.a ; then
 oldlibs="$LIBS"
 LIBS="$LIBS -lpyr"
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking Pyramid OSX..." >&5
@@ -4079,12 +4001,12 @@ $as_echo "$as_me: checking for butterfly..." >&6;}
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #if defined(butterfly)
-  yes;
+  YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   butterfly=1
 fi
 rm -f conftest*
@@ -4102,12 +4024,12 @@ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 #include <unistd.h>
 main () {
 #ifdef _POSIX_VERSION
-  yes;
+  YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   echo "- you have a POSIX system" 1>&6
  $as_echo "#define POSIX 1" >>confdefs.h
  posix=1
@@ -4144,17 +4066,36 @@ $as_echo "$as_me: checking for sequent/ptx..." >&6;}
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #ifdef _SEQUENT_
+  YES_IS_DEFINED;
+#endif
+
+_ACEOF
+if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
+  LIBS="$LIBS -lsocket -linet";seqptx=1
+fi
+rm -f conftest*
+
+
+{ $as_echo "$as_me:${as_lineno-$LINENO}: checking SVR4..." >&5
+$as_echo "$as_me: checking SVR4..." >&6;}
+cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+/* end confdefs.h.  */
+main () {
+#if defined(SVR4) || defined(__SVR4)
   yes;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
   $EGREP "yes" >/dev/null 2>&1; then :
-  LIBS="$LIBS -lsocket -linet";seqptx=1
+  echo "- you have a SVR4 system" 1>&6
+ $as_echo "#define SVR4 1" >>confdefs.h
+ svr4=1
 fi
 rm -f conftest*
 
-
+if test -n "$svr4" ; then
 oldlibs="$LIBS"
 LIBS="$LIBS -lelf"
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking SVR4..." >&5
@@ -4174,14 +4115,12 @@ _ACEOF
 if ac_fn_c_try_link "$LINENO"; then :
   ac_fn_c_check_header_mongrel "$LINENO" "dwarf.h" "ac_cv_header_dwarf_h" "$ac_includes_default"
 if test "x$ac_cv_header_dwarf_h" = xyes; then :
-  $as_echo "#define SVR4 1" >>confdefs.h
- $as_echo "#define BUGGYGETLOGIN 1" >>confdefs.h
+  $as_echo "#define BUGGYGETLOGIN 1" >>confdefs.h
 
 else
   ac_fn_c_check_header_mongrel "$LINENO" "elf.h" "ac_cv_header_elf_h" "$ac_includes_default"
 if test "x$ac_cv_header_elf_h" = xyes; then :
-  $as_echo "#define SVR4 1" >>confdefs.h
- $as_echo "#define BUGGYGETLOGIN 1" >>confdefs.h
+  $as_echo "#define BUGGYGETLOGIN 1" >>confdefs.h
 
 fi
 
@@ -4195,6 +4134,8 @@ else
 fi
 rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
+fi
+
 for ac_header in stropts.h string.h strings.h
 do :
   as_ac_Header=`$as_echo "ac_cv_header_$ac_header" | $as_tr_sh`
@@ -4214,12 +4155,12 @@ $as_echo "$as_me: checking for Solaris 2.x..." >&6;}
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #if defined(SVR4) && defined(sun)
-  yes
+  YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   LIBS="$LIBS -lsocket -lnsl -lkstat"
 fi
 rm -f conftest*
@@ -4401,10 +4342,8 @@ rm -f core conftest.err conftest.$ac_objext \
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking fifos..." >&5
 $as_echo "$as_me: checking fifos..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming fifos are usable" 1>&6
+ fifo=1
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -4491,10 +4430,8 @@ if test -n "$fifo"; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for broken fifo implementation..." >&5
 $as_echo "$as_me: checking for broken fifo implementation..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming fifo implementation is ok" 1>&6
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -4561,10 +4498,8 @@ fi
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking sockets..." >&5
 $as_echo "$as_me: checking sockets..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming sockets are usable" 1>&6
+ sock=1
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -4637,10 +4572,8 @@ if test -n "$sock"; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking socket implementation..." >&5
 $as_echo "$as_me: checking socket implementation..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming sockets are normal" 1>&6
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -4697,10 +4630,8 @@ fi
 
 
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming select is ok" 1>&6
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -4977,10 +4908,9 @@ rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
 
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming terminfo database is used" 1>&6
+ $as_echo "#define TERMINFO 1" >>confdefs.h
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -5024,13 +4954,16 @@ fi
 rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
 
+if test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for /dev/ptc..." >&5
 $as_echo "$as_me: checking for /dev/ptc..." >&6;}
 if test -r /dev/ptc; then
 $as_echo "#define HAVE_DEV_PTC 1" >>confdefs.h
 
 fi
+fi
 
+if test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for SVR4 ptys..." >&5
 $as_echo "$as_me: checking for SVR4 ptys..." >&6;}
 sysvr4ptys=
@@ -5053,6 +4986,7 @@ sysvr4ptys=1
 fi
 rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
+fi
 fi
 
 for ac_func in getpt
@@ -5123,6 +5057,7 @@ done
 
 fi
 
+if test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for ptyranges..." >&5
 $as_echo "$as_me: checking for ptyranges..." >&6;}
 if test -d /dev/ptym ; then
@@ -5133,12 +5068,12 @@ fi
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #ifdef M_UNIX
-   yes;
+   YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   ptys=`echo /dev/ptyp??`
 else
   ptys=`echo $pdir/pty??`
@@ -5156,6 +5091,7 @@ cat >>confdefs.h <<_ACEOF
 #define PTYRANGE1 "$p1"
 _ACEOF
 
+fi
 fi
 
 
@@ -5186,10 +5122,9 @@ else
 $as_echo "$as_me: checking default tty permissions/group..." >&6;}
 rm -f conftest_grp
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; assuming ptys are world accessable" 1>&6
+
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -5365,7 +5300,6 @@ _ACEOF
 
     fi
 
-
 fi
 rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
   conftest.$ac_objext conftest.beam conftest.$ac_ext
@@ -5483,10 +5417,12 @@ if test "$have_utempter" = yes; then
   LIBS="$LIBS -lutempter"
 fi
 
+if test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for libutil(s)..." >&5
 $as_echo "$as_me: checking for libutil(s)..." >&6;}
 test -f /usr/lib/libutils.a && LIBS="$LIBS -lutils"
 test -f /usr/lib/libutil.a && LIBS="$LIBS -lutil"
+fi
 
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking getloadavg..." >&5
 $as_echo "$as_me: checking getloadavg..." >&6;}
@@ -5505,7 +5441,7 @@ if ac_fn_c_try_link "$LINENO"; then :
   $as_echo "#define LOADAV_GETLOADAVG 1" >>confdefs.h
  load=1
 else
-  if test -f /usr/lib/libkvm.a ; then
+  if test "$cross_compiling" = no && test -f /usr/lib/libkvm.a ; then
 olibs="$LIBS"
 LIBS="$LIBS -lkvm"
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking getloadavg with -lkvm..." >&5
@@ -5539,18 +5475,18 @@ if test -z "$load" ; then
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #if defined(NeXT) || defined(apollo) || defined(linux)
-  yes;
+  YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   load=1
 fi
 rm -f conftest*
 
 fi
-if test -z "$load" ; then
+if test -z "$load" && test "$cross_compiling" = no ; then
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for kernelfile..." >&5
 $as_echo "$as_me: checking for kernelfile..." >&6;}
 for core in /unix /vmunix /dynix /hp-ux /xelos /dev/ksyms /kernel/unix /kernel/genunix /unicos /mach /netbsd /386bsd /dgux /bsd /stand/vmunix; do
@@ -5828,10 +5764,7 @@ rm -f core conftest.err conftest.$ac_objext \
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking signal implementation..." >&5
 $as_echo "$as_me: checking signal implementation..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  :
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -5886,7 +5819,9 @@ fi
 
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for crypt and sec libraries..." >&5
 $as_echo "$as_me: checking for crypt and sec libraries..." >&6;}
+if test "$cross_compiling" = no ; then
 test -f /lib/libcrypt_d.a || test -f /usr/lib/libcrypt_d.a && LIBS="$LIBS -lcrypt_d"
+fi
 oldlibs="$LIBS"
 LIBS="$LIBS -lcrypt"
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking crypt..." >&5
@@ -5909,8 +5844,11 @@ else
 fi
 rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
+if test "$cross_compiling" = no ; then
 test -f /lib/libsec.a || test -f /usr/lib/libsec.a && LIBS="$LIBS -lsec"
 test -f /lib/libshadow.a || test -f /usr/lib/libshadow.a && LIBS="$LIBS -lshadow"
+fi
+
 oldlibs="$LIBS"
 LIBS="$LIBS -lsun"
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking IRIX sun library..." >&5
@@ -5983,12 +5921,12 @@ rm -f core conftest.err conftest.$ac_objext \
 cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
 #ifdef M_UNIX
-   yes;
+   YES_IS_DEFINED;
 #endif
 
 _ACEOF
 if (eval "$ac_cpp conftest.$ac_ext") 2>&5 |
-  $EGREP "yes" >/dev/null 2>&1; then :
+  $EGREP "YES_IS_DEFINED" >/dev/null 2>&1; then :
   LIBS="$LIBS -lsocket -lcrypt_i"
 fi
 rm -f conftest*
@@ -6111,10 +6049,7 @@ rm -f core conftest.err conftest.$ac_objext \
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking whether memcpy/memmove/bcopy handles overlapping arguments..." >&5
 $as_echo "$as_me: checking whether memcpy/memmove/bcopy handles overlapping arguments..." >&6;}
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  :
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -6142,10 +6077,9 @@ fi
 
 
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  echo "- skipping check because we are cross compiling; use memmove" 1>&6
+ $as_echo "#define USEMEMMOVE 1" >>confdefs.h
+
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -6175,10 +6109,7 @@ fi
 
 
 if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
+  :
 else
   cat confdefs.h - <<_ACEOF >conftest.$ac_ext
 /* end confdefs.h.  */
@@ -6642,9 +6573,12 @@ rm -f core conftest.err conftest.$ac_objext \
     conftest$ac_exeext conftest.$ac_ext
 fi
 
-# Check whether --enable-use_locale was given.
+# Check whether --enable-use-locale was given.
 if test "${enable_use_locale+set}" = set; then :
   enableval=$enable_use_locale;
+else
+  enable_use_locale=yes
+
 fi
 
 if test "$enable_use_locale" = "yes"; then
@@ -6685,26 +6619,6 @@ if test -z "$old_CFLAGS"; then
   fi
 fi
 test -n "$seqptx" && LIBS="-ltermcap -lc -lsocket -linet -lnsl -lsec -lseq"
-
-if test "$cross_compiling" = yes; then :
-  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
-as_fn_error $? "cannot run test program while cross compiling
-See \`config.log' for more details" "$LINENO" 5; }
-else
-  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-/* end confdefs.h.  */
-main(){exit(0);}
-_ACEOF
-if ac_fn_c_try_run "$LINENO"; then :
-
-else
-  as_fn_error $? "Can't run the compiler - internal error. Sorry." "$LINENO" 5
-fi
-rm -f core *.core core.conftest.* gmon.out bb.out conftest$ac_exeext \
-  conftest.$ac_objext conftest.beam conftest.$ac_ext
-fi
-
 
 ETCSCREENRC=
 { $as_echo "$as_me:${as_lineno-$LINENO}: checking for the global screenrc file" >&5
