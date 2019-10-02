@@ -1,4 +1,4 @@
-screen (4.7.0-1) UNRELEASED; urgency=medium
+screen (4.7.0-1) unstable; urgency=low
 
   * Add a bug script to answer the most common questions to screen bug
     reports automatically.
@@ -19,7 +19,7 @@ screen (4.7.0-1) UNRELEASED; urgency=medium
   * Bump debhelper compatibility level to 12.
     + Build-depend on "debhelper-compat (= 12)" to replace debian/compat.
 
- -- Axel Beckert <abe@debian.org>  Thu, 23 May 2019 14:01:14 +0200
+ -- Axel Beckert <abe@debian.org>  Wed, 02 Oct 2019 02:14:56 +0200
 
 screen (4.6.2-3) unstable; urgency=medium
 
