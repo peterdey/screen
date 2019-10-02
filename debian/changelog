@@ -1,4 +1,4 @@
-screen (4.7.0-4) UNRELEASED; urgency=medium
+screen (4.7.0-1) UNRELEASED; urgency=medium
 
   * Add a bug script to answer the most common questions to screen bug
     reports automatically.
