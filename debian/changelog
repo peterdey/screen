@@ -15,6 +15,7 @@ screen (4.7.0-4) UNRELEASED; urgency=medium
     + Updates Unicode support to 12.1.0. (Closes: #882340)
     + Fixes cross-compilation support. (Closes: #917627)
     + Adds support for SGR (1006) mouse mode. (Closes: #850962)
+  * Declare compliance with Debian Policy 4.4.1. (No changes needed.)
 
  -- Axel Beckert <abe@debian.org>  Thu, 23 May 2019 14:01:14 +0200
 
