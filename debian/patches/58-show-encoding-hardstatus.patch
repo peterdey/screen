@@ -10,7 +10,7 @@ Bug-Debian: https://bugs.debian.org/533498
 
 --- a/screen.c
 +++ b/screen.c
-@@ -2753,6 +2753,19 @@
+@@ -2755,6 +2755,19 @@
        p += strlen(p) - 1;
        break;
  

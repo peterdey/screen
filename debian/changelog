@@ -1,3 +1,12 @@
+screen (4.8.0-1) UNRELEASED; urgency=medium
+
+  * Import new upstream release 4.8.0.
+    + Fixes out of bounds access when setting w_xtermosc after OSC 49.
+      (Closes: #950896)
+    + Refresh patches where needed.
+
+ -- Axel Beckert <abe@debian.org>  Sat, 08 Feb 2020 01:54:06 +0100
+
 screen (4.7.0-1) unstable; urgency=low
 
   * Add a bug script to answer the most common questions to screen bug
