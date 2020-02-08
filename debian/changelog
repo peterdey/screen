@@ -1,4 +1,4 @@
-screen (4.8.0-1) UNRELEASED; urgency=medium
+screen (4.8.0-1) unstable; urgency=medium
 
   * Import new upstream release 4.8.0.
     + Fixes out of bounds access when setting w_xtermosc after OSC 49.
@@ -6,7 +6,7 @@ screen (4.8.0-1) UNRELEASED; urgency=medium
     + Refresh patches where needed.
   * Declare compliance with Debian Policy 4.5.0. (No changes needed.)
 
- -- Axel Beckert <abe@debian.org>  Sat, 08 Feb 2020 01:54:06 +0100
+ -- Axel Beckert <abe@debian.org>  Sat, 08 Feb 2020 02:16:54 +0100
 
 screen (4.7.0-1) unstable; urgency=low
 
