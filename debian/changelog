@@ -4,6 +4,7 @@ screen (4.8.0-1) UNRELEASED; urgency=medium
     + Fixes out of bounds access when setting w_xtermosc after OSC 49.
       (Closes: #950896)
     + Refresh patches where needed.
+  * Declare compliance with Debian Policy 4.5.0. (No changes needed.)
 
  -- Axel Beckert <abe@debian.org>  Sat, 08 Feb 2020 01:54:06 +0100
 
