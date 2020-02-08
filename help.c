@@ -23,7 +23,7 @@
  *
  * You should have received a copy of the GNU General Public License
  * along with this program (see the file COPYING); if not, see
- * http://www.gnu.org/licenses/, or contact Free Software Foundation, Inc.,
+ * https://www.gnu.org/licenses/, or contact Free Software Foundation, Inc.,
  * 51 Franklin Street, Fifth Floor, Boston, MA  02111-1301  USA
  *
  ****************************************************************
@@ -468,7 +468,7 @@ static const char cpmsg[] = "\
 \n\
 GNU Screen version %v\n\
 \n\
-Copyright (c) 2018-2019 Alexander Naumov, Amadeusz Slawinski\n\
+Copyright (c) 2018-2020 Alexander Naumov, Amadeusz Slawinski\n\
 Copyright (c) 2015-2017 Juergen Weigert, Alexander Naumov, Amadeusz Slawinski\n\
 Copyright (c) 2010-2014 Juergen Weigert, Sadrul Habib Chowdhury\n\
 Copyright (c) 2008-2009 Juergen Weigert, Michael Schroeder, Micah Cowan, Sadrul Habib Chowdhury\n\
@@ -487,7 +487,7 @@ GNU General Public License for more details.\n\
 \n\
 You should have received a copy of the GNU General Public License \
 along with this program (see the file COPYING); if not, see \
-http://www.gnu.org/licenses/, or contact Free Software Foundation, Inc., \
+https://www.gnu.org/licenses/, or contact Free Software Foundation, Inc., \
 51 Franklin Street, Fifth Floor, Boston, MA  02111-1301  USA.\n\
 \n\
 Send bugreports, fixes, enhancements, t-shirts, money, beer & pizza to \
