@@ -1,8 +1,14 @@
+screen (4.8.0-2) UNRELEASED; urgency=medium
+
+  * Add CVE number to previous changelog entry.
+
+ -- Axel Beckert <abe@debian.org>  Tue, 25 Feb 2020 11:35:35 +0100
+
 screen (4.8.0-1) unstable; urgency=medium
 
   * Import new upstream release 4.8.0.
-    + Fixes out of bounds access when setting w_xtermosc after OSC 49.
-      (Closes: #950896)
+    + CVE-2020-9366: Fixes out of bounds access when setting w_xtermosc
+      after OSC 49. (Closes: #950896)
     + Refresh patches where needed.
   * Declare compliance with Debian Policy 4.5.0. (No changes needed.)
 
