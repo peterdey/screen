@@ -1,6 +1,7 @@
 screen (4.8.0-2) UNRELEASED; urgency=medium
 
   * Add CVE number to previous changelog entry.
+  * Add a debian/gitlab-ci.yml.
 
  -- Axel Beckert <abe@debian.org>  Tue, 25 Feb 2020 11:35:35 +0100
 
