@@ -4,3 +4,6 @@ include:
 
 variables:
   RELEASE: 'unstable'
+
+reprotest:
+  allow_failure: true
