@@ -15,3 +15,5 @@
 80_session_creation_docs.patch
 81_session_creation_util.patch
 82_session_creation_core.patch
+90_Expand-d_xtermosc-array-in-struct-display.patch
+91_TERMCAP_BUF-is-used-in-place-of-TERMCAP_BUFSIZE.patch
