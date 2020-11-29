@@ -14,3 +14,9 @@ screen: missing-systemd-service-for-init.d-rcS-script screen-cleanup
 
 # False positive, it's user and group
 screen: spelling-error-in-readme-debian root root (duplicate word) root
+
+# Clearly a false positive, see Debian Policy §4.4
+screen: bogus-mail-host-in-debian-changelog Eric Gillespie, Jr. <epg@debian.org>
+
+# On purpose, documentation on national encoding
+screen: national-encoding usr/share/doc/screen/terminfo/8bits

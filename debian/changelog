@@ -2,6 +2,9 @@ screen (4.8.0-3) UNRELEASED; urgency=medium
 
   * Declare compliance with Debian Policy 4.5.0. (No changes needed.)
   * Drop lintian overrides for no more emitted hyphen-used-as-minus-sign.
+  * Add lintian overrides for new false positives of:
+    + bogus-mail-host-in-debian-changelog (see #966295)
+    + national-encoding (on purpose, documentation on national encoding)
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Nov 2020 12:04:15 +0100
 
