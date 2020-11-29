@@ -5,6 +5,7 @@ screen (4.8.0-3) UNRELEASED; urgency=medium
   * Add lintian overrides for new false positives of:
     + bogus-mail-host-in-debian-changelog (see #966295)
     + national-encoding (on purpose, documentation on national encoding)
+  * Bump debian/watch version from 3 to 4. Thanks Lintian!
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Nov 2020 12:04:15 +0100
 
