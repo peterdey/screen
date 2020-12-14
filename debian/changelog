@@ -1,4 +1,4 @@
-screen (4.8.0-3) UNRELEASED; urgency=medium
+screen (4.8.0-3) unstable; urgency=medium
 
   * Declare compliance with Debian Policy 4.5.1. (No changes needed.)
   * Drop lintian overrides for no more emitted hyphen-used-as-minus-sign.
@@ -8,7 +8,7 @@ screen (4.8.0-3) UNRELEASED; urgency=medium
   * Bump debian/watch version from 3 to 4. Thanks Lintian!
   * Retroactively mention #915121 in the 4.7.0-1 debian/changelog entry.
 
- -- Axel Beckert <abe@debian.org>  Sun, 29 Nov 2020 12:04:15 +0100
+ -- Axel Beckert <abe@debian.org>  Mon, 14 Dec 2020 03:21:06 +0100
 
 screen (4.8.0-2) unstable; urgency=medium
 
