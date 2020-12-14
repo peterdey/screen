@@ -6,6 +6,7 @@ screen (4.8.0-3) UNRELEASED; urgency=medium
     + bogus-mail-host-in-debian-changelog (see #966295)
     + national-encoding (on purpose, documentation on national encoding)
   * Bump debian/watch version from 3 to 4. Thanks Lintian!
+  * Retroactively mention #915121 in the 4.7.0-1 debian/changelog entry.
 
  -- Axel Beckert <abe@debian.org>  Sun, 29 Nov 2020 12:04:15 +0100
 
@@ -50,6 +51,7 @@ screen (4.7.0-1) unstable; urgency=low
     + Updates Unicode support to 12.1.0. (Closes: #882340)
     + Fixes cross-compilation support. (Closes: #917627)
     + Adds support for SGR (1006) mouse mode. (Closes: #850962)
+    + Contains a revamped man page. (Closes: #915121)
   * Declare compliance with Debian Policy 4.4.1. (No changes needed.)
   * Bump debhelper compatibility level to 12.
     + Build-depend on "debhelper-compat (= 12)" to replace debian/compat.
