@@ -7,7 +7,7 @@ Description: screen outputs screen "ÿ" after a connected character.
           がÿ...
  patch applied :  screen $ ruby1.9.1 -e 'puts "\u304b\u3099.."'
           が..
-Origin: https://d.hatena.ne.jp/mrkn/20101014/fix_screen_utf8_nfd_bug
+Origin: https://mrkn.hatenadiary.org/entry/20101014/fix_screen_utf8_nfd_bug
 Bugs-Debian: https://bugs.debian.org/600246
 Bugs-Debian: https://bugs.debian.org/677512
 
