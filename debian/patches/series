@@ -17,4 +17,4 @@
 82_session_creation_core.patch
 90_Expand-d_xtermosc-array-in-struct-display.patch
 91_TERMCAP_BUF-is-used-in-place-of-TERMCAP_BUFSIZE.patch
-99_CVE2021-26937.patch
+99_CVE-2021-26937.patch
