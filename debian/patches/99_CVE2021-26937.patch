@@ -1,0 +1,41 @@
+--- a/encoding.c
++++ b/encoding.c
+@@ -1401,21 +1401,23 @@
+ 	}
+       /* FIXME: delete old char from all buffers */
+     }
+-  else if (!combchars[i])
+-    {
+-      combchars[i] = (struct combchar *)malloc(sizeof(struct combchar));
+-      if (!combchars[i])
+-	return;
+-      combchars[i]->prev = i;
+-      combchars[i]->next = i;
+-    }
+-  combchars[i]->c1 = c1;
+-  combchars[i]->c2 = c;
+-  mc->image = i & 0xff;
+-  mc->font  = (i >> 8) + 0xd8;
+-  mc->fontx = 0;
+-  debug3("combinig char %x %x -> %x\n", c1, c, i + 0xd800);
+-  comb_tofront(root, i);
++  else if (i < sizeof combchars / sizeof *combchars) {
++    if (!combchars[i])
++      {
++        combchars[i] = (struct combchar *)malloc(sizeof(struct combchar));
++        if (!combchars[i])
++          return;
++        combchars[i]->prev = i;
++        combchars[i]->next = i;
++      }
++    combchars[i]->c1 = c1;
++    combchars[i]->c2 = c;
++    mc->image = i & 0xff;
++    mc->font  = (i >> 8) + 0xd8;
++    mc->fontx = 0;
++    debug3("combinig char %x %x -> %x\n", c1, c, i + 0xd800);
++    comb_tofront(root, i);
++  }
+ }
+ 
+ #else /* !UTF8 */

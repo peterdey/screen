@@ -1,3 +1,9 @@
+screen (4.6.2-3+deb10u1) UNRELEASED; urgency=medium
+
+  * Add patch to fix crashes caused by CVE-2021-26937.
+
+ -- Axel Beckert <abe@debian.org>  Wed, 10 Feb 2021 18:49:58 +0100
+
 screen (4.6.2-3) unstable; urgency=medium
 
   * Cherry-pick upstream commit d340b02c to stop linking against libelf if
