@@ -1,0 +1,11 @@
+--- a/encoding.c
++++ b/encoding.c
+@@ -1408,7 +1408,7 @@
+ 	}
+       /* FIXME: delete old char from all buffers */
+     }
+-  else if (!combchars[i])
++  else if ((i < sizeof combchars / sizeof *combchars) && !combchars[i])
+     {
+       combchars[i] = (struct combchar *)malloc(sizeof(struct combchar));
+       if (!combchars[i])
