@@ -17,4 +17,4 @@
 82_session_creation_core.patch
 # 90-99: (more or less) cherry-picked from upstream
 90_cherrypick-d340b02c_do-not-liunk-against-libelf.patch
-99_CVE2021-26937.patch
+99_CVE-2021-26937.patch

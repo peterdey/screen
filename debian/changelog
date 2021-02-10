@@ -1,6 +1,6 @@
 screen (4.6.2-3+deb10u1) UNRELEASED; urgency=medium
 
-  * Add patch to fix crashes caused by CVE-2021-26937.
+  * [CVE-2021-26937] Patch out of bounds array access to fix crash.
 
  -- Axel Beckert <abe@debian.org>  Wed, 10 Feb 2021 18:49:58 +0100
 
