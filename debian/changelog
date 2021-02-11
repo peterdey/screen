@@ -1,3 +1,11 @@
+screen (4.8.0-5) UNRELEASED; urgency=medium
+
+  * Replace my homegrown patch for CVE-2021-26937 (#982435) with the third
+    incarnation of the patch proposed by Michael Schröder of SUSE.  It's
+    the first proposed patch which so far showed no regressions.
+
+ -- Axel Beckert <abe@debian.org>  Thu, 11 Feb 2021 22:59:14 +0100
+
 screen (4.8.0-4) unstable; urgency=low
 
   * Update URL in 52fix_screen_utf8_nfd.patch by following the redirect.
