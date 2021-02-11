@@ -1,10 +1,10 @@
-screen (4.8.0-5) UNRELEASED; urgency=medium
+screen (4.8.0-5) unstable; urgency=medium
 
   * Replace my homegrown patch for CVE-2021-26937 (#982435) with the third
     incarnation of the patch proposed by Michael Schröder of SUSE.  It's
     the first proposed patch which so far showed no regressions.
 
- -- Axel Beckert <abe@debian.org>  Thu, 11 Feb 2021 22:59:14 +0100
+ -- Axel Beckert <abe@debian.org>  Fri, 12 Feb 2021 00:07:18 +0100
 
 screen (4.8.0-4) unstable; urgency=low
 
