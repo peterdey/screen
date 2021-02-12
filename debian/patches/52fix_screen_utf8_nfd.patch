@@ -1,5 +1,5 @@
-Author: Kenta Murata (mrkn) <mrkn@ruby-lang.org>
-Reviewed-By: Nobuhiro Iwamatsu <iwamatsu@debian.org>
+Author: Michael Schröder <mls@suse.de>
+Reviewed-By: Axel Beckert <abe@debian.org>
 Description: screen outputs screen "ÿ" after a connected character.
  This is a character without the need. 
  This happens in UTF-8 environment. 
@@ -7,35 +7,33 @@ Description: screen outputs screen "ÿ" after a connected character.
           がÿ...
  patch applied :  screen $ ruby1.9.1 -e 'puts "\u304b\u3099.."'
           が..
-Origin: https://mrkn.hatenadiary.org/entry/20101014/fix_screen_utf8_nfd_bug
+Origin: https://lists.gnu.org/archive/html/screen-devel/2021-02/msg00012.html
 Bugs-Debian: https://bugs.debian.org/600246
 Bugs-Debian: https://bugs.debian.org/677512
 
-Index: screen/ansi.c
-===================================================================
---- screen.orig/ansi.c	2012-03-20 22:15:02.000000000 +0100
-+++ screen/ansi.c	2012-03-20 22:41:45.000000000 +0100
-@@ -725,6 +725,10 @@
- 		      LPutChar(&curr->w_layer, &omc, ox, oy);
- 		      LGotoPos(&curr->w_layer, curr->w_x, curr->w_y);
+diff --git a/ansi.c b/ansi.c
+index 2a52edd..83b266d 100644
+--- a/ansi.c
++++ b/ansi.c
+@@ -692,10 +692,6 @@ register int len;
  		    }
-+	          if (curr->w_mbcs)
-+		    {
-+		      curr->w_rend.mbcs = curr->w_mbcs = 0;
-+		    }
+ 		  curr->w_rend.font = 0;
+ 		}
+-#  ifdef DW_CHARS
+-	      if (curr->w_encoding == UTF8 && utf8_isdouble(c))
+-		curr->w_mbcs = 0xff;
+-#  endif
+ 	      if (curr->w_encoding == UTF8 && c >= 0x0300 && utf8_iscomb(c))
+ 		{
+ 		  int ox, oy;
+@@ -730,6 +726,10 @@ register int len;
+ 		    }
  		  break;
  		}
++#  ifdef DW_CHARS
++	      if (curr->w_encoding == UTF8 && utf8_isdouble(c))
++		curr->w_mbcs = 0xff;
++#  endif
  	      font = curr->w_rend.font;
-Index: screen/display.c
-===================================================================
---- screen.orig/display.c	2012-03-20 22:41:28.000000000 +0100
-+++ screen/display.c	2012-03-20 22:41:45.000000000 +0100
-@@ -603,7 +603,7 @@
- 	    D_x += D_AM ? 1 : -1;
- 	  D_mbcs = 0;
- 	}
--      else if (utf8_isdouble(c))
-+      else if (utf8_isdouble(c) || (c >= 0xd800 && c < 0xe000))
- 	{
- 	  D_mbcs = c;
- 	  D_x++;
+ # endif
+ # ifdef DW_CHARS

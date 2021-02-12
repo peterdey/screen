@@ -2,6 +2,9 @@ screen (4.8.0-6) UNRELEASED; urgency=medium
 
   * autopkgtest: Add a "sleep 1" before "Session is gone" check. Avoids
     a race condition on heavily loaded systems.
+  * Replace 52fix_screen_utf8_nfd.patch with a patch by Michael Schröder
+    and reenable it. (Closes: #600246 without reopening #677512; Culrpit
+    was the same upstream commit as the one which caused CVE-2021-26937.)
 
  -- Axel Beckert <abe@debian.org>  Fri, 12 Feb 2021 11:39:59 +0100
 

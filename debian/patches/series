@@ -5,7 +5,7 @@
 13split_info_files.patch
 26source_encoding.patch
 45suppress_remap.patch
-#52fix_screen_utf8_nfd.patch
+52fix_screen_utf8_nfd.patch
 58-show-encoding-hardstatus.patch
 60-screen-4.2.1-debian4.1.0-compatibility.patch
 61-default-PATH_MAX-if-undefined-for-hurd.patch
