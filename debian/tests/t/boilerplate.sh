@@ -39,6 +39,8 @@ kill_session_2_tests() {
     $SCREEN -X quit
     check_exit_code_true Quit command sent to session
 
+    sleep 1
+
     has_session_with_testname
     check_exit_code_false Session is gone
 }
