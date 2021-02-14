@@ -8,7 +8,6 @@ screen (4.8.0-6) UNRELEASED; urgency=medium
   * Add additional autopkgtests, testing for regressions of #600246,
     #677512, #982435 (CVE-2021-26937) and some other regressions found in
     earlier patch propositions for CVE-2021-26937.
-    + debian/tests/control: Add dependency on bsdutils for "script".
 
  -- Axel Beckert <abe@debian.org>  Fri, 12 Feb 2021 11:39:59 +0100
 
