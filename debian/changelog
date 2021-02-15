@@ -1,7 +1,8 @@
 screen (4.5.0-6+deb9u1) UNRELEASED; urgency=medium
 
-  * [CVE-2021-26937] Patch out of bounds array access to fix crash.
-    (Closes: #982435)
+  * [CVE-2021-26937] Fix invalid write access and application crash or
+    possibly unspecified other impact via a crafted UTF-8 character
+    sequence. (Closes: #982435)
 
  -- Axel Beckert <abe@debian.org>  Wed, 10 Feb 2021 17:03:05 +0100
 
