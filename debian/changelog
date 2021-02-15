@@ -8,6 +8,8 @@ screen (4.8.0-6) UNRELEASED; urgency=medium
   * Add additional autopkgtests, testing for regressions of #600246,
     #677512, #982435 (CVE-2021-26937) and some other regressions found in
     earlier patch propositions for CVE-2021-26937.
+  * Update cause and impact description of CVE-2021-26937 in 4.8.0-4 with
+    a shortened variant of the wording that is used by MITRE.
 
  -- Axel Beckert <abe@debian.org>  Fri, 12 Feb 2021 11:39:59 +0100
 
@@ -22,7 +24,8 @@ screen (4.8.0-5) unstable; urgency=medium
 screen (4.8.0-4) unstable; urgency=low
 
   * Update URL in 52fix_screen_utf8_nfd.patch by following the redirect.
-  * [CVE-2021-26937] Patch out of bounds array access to fix crash.
+  * [CVE-2021-26937] Fix invalid write access and crash or possibly
+    unspecified other impact via a crafted UTF-8 character sequence.
     (Closes: #982435; urgency=low to get more exposure for that patch.)
 
  -- Axel Beckert <abe@debian.org>  Wed, 10 Feb 2021 22:25:44 +0100
