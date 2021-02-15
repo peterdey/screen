@@ -6,6 +6,8 @@ echo 1..$(ls -1 $(dirname $0)/*.txt | wc -l)
 
 LC_ALL=C.UTF-8
 export LC_ALL
+TERM=xterm
+export TERM
 
 for file in $(ls -1 $(dirname $0)/*.txt) ; do
     echo === BEGIN $file ===
