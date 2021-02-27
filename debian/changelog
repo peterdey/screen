@@ -1,4 +1,4 @@
-screen (4.8.0-6) UNRELEASED; urgency=medium
+screen (4.8.0-6) unstable; urgency=medium
 
   * autopkgtest: Add a "sleep 1" before "Session is gone" check. Avoids
     a race condition on heavily loaded systems.
@@ -11,7 +11,7 @@ screen (4.8.0-6) UNRELEASED; urgency=medium
   * Update cause and impact description of CVE-2021-26937 in 4.8.0-4 with
     a shortened variant of the wording that is used by MITRE.
 
- -- Axel Beckert <abe@debian.org>  Fri, 12 Feb 2021 11:39:59 +0100
+ -- Axel Beckert <abe@debian.org>  Sat, 27 Feb 2021 01:52:03 +0100
 
 screen (4.8.0-5) unstable; urgency=medium
 
