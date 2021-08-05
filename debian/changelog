@@ -3,6 +3,8 @@ screen (4.8.0-7) UNRELEASED; urgency=medium
   * Replace versioned build-dependency on transitional package
     libncursesw5-dev with unversioned build-dependency on
     libncurses-dev. Thanks Vincent Lefevre! (Closes: #991916)
+  * Drop override_dh_strip: --dbgsym-migration is no more needed as
+    screen-dbgsym was already in Debian 9 Stretch. (Thanks Lintian!)
 
  -- Axel Beckert <abe@debian.org>  Thu, 05 Aug 2021 14:59:41 +0200
 
