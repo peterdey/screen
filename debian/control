@@ -6,7 +6,7 @@ Uploaders: Antti Järvinen <antti.jarvinen@katiska.org>
 Standards-Version: 4.5.1
 Build-Depends: debhelper-compat (= 13),
                dpkg-dev (>= 1.16.1~),
-               libncursesw5-dev (>= 6.0+20160319-2~),
+               libncurses-dev,
                libpam0g-dev,
                libutempter-dev,
                texinfo
