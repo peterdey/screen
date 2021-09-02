@@ -1,4 +1,4 @@
-screen (4.8.0-7) UNRELEASED; urgency=medium
+screen (4.8.0-7) unstable; urgency=medium
 
   * Replace versioned build-dependency on transitional package
     libncursesw5-dev with unversioned build-dependency on
@@ -7,7 +7,7 @@ screen (4.8.0-7) UNRELEASED; urgency=medium
     screen-dbgsym was already in Debian 9 Stretch. (Thanks Lintian!)
   * Declare compliance with Debian Policy 4.6.0. (No changes needed.)
 
- -- Axel Beckert <abe@debian.org>  Thu, 05 Aug 2021 14:59:41 +0200
+ -- Axel Beckert <abe@debian.org>  Thu, 02 Sep 2021 02:25:13 +0200
 
 screen (4.8.0-6) unstable; urgency=medium
 
