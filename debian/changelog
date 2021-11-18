@@ -1,5 +1,6 @@
 screen (4.9.0-1) UNRELEASED; urgency=low
 
+  [ Axel Beckert ]
   * Update debian/upstream/signing-key.asc with upstream PGP keys from
     https://savannah.gnu.org/project/memberlist-gpgkeys.php?group=screen
     + Remove C714ACA0297D9992 (Micah Cowan)
@@ -19,6 +20,10 @@ screen (4.9.0-1) UNRELEASED; urgency=low
   * Update lintian overrides wrt. to new tag formatting.
   * Add lintian overrides for new very-long-line-length-in-source-file
     false positives.
+
+  [ Ian Jackson ]
+  * Add patch to crash rather than silently dropping arguments. (Closes:
+    #1000138)
 
  -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
 
