@@ -1,3 +1,13 @@
+screen (4.8.0-8) UNRELEASED; urgency=medium
+
+  * Update debian/upstream/signing-key.asc with upstream PGP keys from
+    https://savannah.gnu.org/project/memberlist-gpgkeys.php?group=screen
+    - Remove C714ACA0297D9992 (Micah Cowan)
+    - Replace 21F968DEF747ABD7 with 933AD21886F69FBF (Alexander Naumov)
+    - Keep B708A383C53EF3A4 (Amadeusz Sławiński)
+
+ -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
+
 screen (4.8.0-7) unstable; urgency=medium
 
   * Replace versioned build-dependency on transitional package
