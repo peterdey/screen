@@ -1,4 +1,4 @@
-screen (4.9.0-1) UNRELEASED; urgency=low
+screen (4.9.0-1) unstable; urgency=low
 
   * Update debian/upstream/signing-key.asc with upstream PGP keys from
     https://savannah.gnu.org/project/memberlist-gpgkeys.php?group=screen
@@ -20,7 +20,7 @@ screen (4.9.0-1) UNRELEASED; urgency=low
   * Add lintian overrides for new very-long-line-length-in-source-file
     false positives.
 
- -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
+ -- Axel Beckert <abe@debian.org>  Wed, 02 Feb 2022 04:38:15 +0100
 
 screen (4.8.0-7) unstable; urgency=medium
 
