@@ -5,9 +5,6 @@ screen (4.9.0-1) UNRELEASED; urgency=low
     + Remove C714ACA0297D9992 (Micah Cowan)
     + Replace 21F968DEF747ABD7 with 933AD21886F69FBF (Alexander Naumov)
     + Keep B708A383C53EF3A4 (Amadeusz Sławiński)
-  * Update lintian overrides wrt. to new tag formatting.
-  * Add lintian overrides for new very-long-line-length-in-source-file
-    false positives.
   * Import new upstream release 4.9.0.
     + Drop the following patches which were all applied upstream:
       - 52fix_screen_utf8_nfd.patch
@@ -19,6 +16,9 @@ screen (4.9.0-1) UNRELEASED; urgency=low
     + Refresh the remaining patches as needed.
   * debian/copyright: Update copyright years based on section COPYLEFT in
     screen(1). Also update packaging copyright years. Thanks Lintian!
+  * Update lintian overrides wrt. to new tag formatting.
+  * Add lintian overrides for new very-long-line-length-in-source-file
+    false positives.
 
  -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
 
