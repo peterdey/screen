@@ -1,13 +1,22 @@
-screen (4.8.0-8) UNRELEASED; urgency=medium
+screen (4.9.0-1) UNRELEASED; urgency=low
 
   * Update debian/upstream/signing-key.asc with upstream PGP keys from
     https://savannah.gnu.org/project/memberlist-gpgkeys.php?group=screen
-    - Remove C714ACA0297D9992 (Micah Cowan)
-    - Replace 21F968DEF747ABD7 with 933AD21886F69FBF (Alexander Naumov)
-    - Keep B708A383C53EF3A4 (Amadeusz Sławiński)
+    + Remove C714ACA0297D9992 (Micah Cowan)
+    + Replace 21F968DEF747ABD7 with 933AD21886F69FBF (Alexander Naumov)
+    + Keep B708A383C53EF3A4 (Amadeusz Sławiński)
   * Update lintian overrides wrt. to new tag formatting.
   * Add lintian overrides for new very-long-line-length-in-source-file
     false positives.
+  * Import new upstream release 4.9.0.
+    + Drop the following patches which were all applied upstream:
+      - 52fix_screen_utf8_nfd.patch
+      - 58-show-encoding-hardstatus.patch
+      - 64-fix-manpage-typos-reported-by-lintian.patch
+      - 90_Expand-d_xtermosc-array-in-struct-display.patch
+      - 91_TERMCAP_BUF-is-used-in-place-of-TERMCAP_BUFSIZE.patch
+      - 99_CVE-2021-26937.patch
+    + Refresh the remaining patches as needed.
 
  -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
 

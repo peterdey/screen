@@ -4,7 +4,7 @@ Forwarded: not-needed
 
 --- a/doc/screen.1
 +++ b/doc/screen.1
-@@ -103,7 +103,7 @@
+@@ -100,7 +100,7 @@
  the invoking shell to the application (emacs in this case), because it is
  forked from the parent screen process, not from the invoking shell.
  .PP
@@ -13,7 +13,7 @@ Forwarded: not-needed
  .IR screen ,
  an appropriate record will be written to this file for each window, and
  removed when the window is terminated.
-@@ -232,7 +232,7 @@
+@@ -229,7 +229,7 @@
  The use of this option is discouraged.
  .TP 5
  .BR \-l " and " \-ln
@@ -22,7 +22,7 @@ Forwarded: not-needed
  This can also be defined through the \*Qdeflogin\*U .screenrc command.
  .TP 5
  .BR \-ls " [" \fImatch ]
-@@ -769,7 +769,7 @@
+@@ -767,7 +767,7 @@
  
  .SH CUSTOMIZATION
  The \*Qsocket directory\*U defaults either to $HOME/.screen or simply to
@@ -31,7 +31,7 @@ Forwarded: not-needed
  .I screen
  is installed setuid-root, then the administrator
  should compile
-@@ -782,7 +782,7 @@
+@@ -780,7 +780,7 @@
  When
  .I screen
  is invoked, it executes initialization commands from the files
@@ -49,7 +49,7 @@ Forwarded: not-needed
  The option \*Q\-n\*U may be used to suppress the line feed.
  See also \*Qsleep\*U.
  Echo is also useful for online checking of environment variables.
-@@ -5196,14 +5196,14 @@
+@@ -5205,14 +5205,14 @@
  .I screen
  distribution package for private and global initialization files.
  .IP $SYSSCREENRC 
@@ -67,7 +67,7 @@ Forwarded: not-needed
  Socket directories (default)
  .IP /usr/tmp/screens/S\-<login>
  Alternate socket directories.
-@@ -5222,7 +5222,7 @@
+@@ -5231,7 +5231,7 @@
  or
  .IP /etc/termcap
  Terminal capability databases
@@ -76,7 +76,7 @@ Forwarded: not-needed
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5349,9 +5349,9 @@
+@@ -5356,9 +5356,9 @@
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.
@@ -144,7 +144,7 @@ Forwarded: not-needed
  This controls whether or not the window is @dfn{logged in}.  In addition
  to this toggle, it is convenient to have ``log in'' and ``log out''
  keys.  For instance, @code{bind I login on} and @code{bind O 
-@@ -5802,17 +5802,17 @@
+@@ -5805,17 +5805,17 @@
  global initialization files.
  
  @item @code{$SYSSCREENRC}
@@ -165,7 +165,7 @@ Forwarded: not-needed
  Socket directories (default)
  
  @item /usr/tmp/screens/S-@var{login}
-@@ -5835,7 +5835,7 @@
+@@ -5838,7 +5838,7 @@
  @itemx /etc/termcap
  Terminal capability databases
  
@@ -174,7 +174,7 @@ Forwarded: not-needed
  Login records
  
  @item @code{$LOCKPRG}
-@@ -5947,10 +5947,10 @@
+@@ -5950,10 +5950,10 @@
  in order to be able to
  correctly change the owner of the tty device file for each window.
  Special permission may also be required to write the file
@@ -187,7 +187,7 @@ Forwarded: not-needed
  with SIGKILL.  This will cause some programs (like "w" or "rwho") to
  advertise that a user is logged on who really isn't.
  
-@@ -6030,7 +6030,7 @@
+@@ -6033,7 +6033,7 @@
  @cindex socket directory
  
  The socket directory defaults either to @file{$HOME/.screen} or simply to 
