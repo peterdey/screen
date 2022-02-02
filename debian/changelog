@@ -18,8 +18,7 @@ screen (4.9.0-1) UNRELEASED; urgency=low
       - 99_CVE-2021-26937.patch
     + Refresh the remaining patches as needed.
   * debian/copyright: Update copyright years based on section COPYLEFT in
-    the screen(1) man page and "git log". Also update packaging copyright
-    years. Thanks Lintian!
+    screen(1). Also update packaging copyright years. Thanks Lintian!
 
  -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
 
