@@ -22,7 +22,7 @@ screen (4.9.0-1) UNRELEASED; urgency=low
     false positives.
 
   [ Ian Jackson ]
-  * Add patch to crash rather than silently dropping arguments. (Closes:
+  * Add patch to die rather than silently dropping arguments. (Closes:
     #1000138)
 
  -- Axel Beckert <abe@debian.org>  Tue, 01 Feb 2022 23:17:47 +0100
