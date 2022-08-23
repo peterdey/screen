@@ -12,3 +12,4 @@
 80_session_creation_docs.patch
 81_session_creation_util.patch
 82_session_creation_core.patch
+90_fix_man_page_bash_example.patch
