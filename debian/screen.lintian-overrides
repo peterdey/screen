@@ -1,5 +1,5 @@
 # There is no status, it's just for cleaning up.
-screen: init.d-script-does-not-implement-status-option etc/init.d/screen-cleanup
+screen: init.d-script-does-not-implement-status-option [etc/init.d/screen-cleanup]
 
 # It doesn't need redirection to systemctl. There is
 # /etc/tmpfiles.d/screen-cleanup.conf and
@@ -13,10 +13,10 @@ screen: init.d-script-does-not-source-init-functions [etc/init.d/screen-cleanup]
 screen: missing-systemd-service-for-init.d-rcS-script screen-cleanup [etc/init.d/screen-cleanup]
 
 # False positive, it's user and group
-screen: spelling-error-in-readme-debian root root (duplicate word) root
+screen: spelling-error-in-readme-debian root root (duplicate word) root [usr/share/doc/screen/README.Debian.gz]
 
 # Clearly a false positive, see Debian Policy §4.4
-screen: bogus-mail-host-in-debian-changelog Eric Gillespie, Jr. <epg@debian.org> version 3.9.10-0.1 (line *)
+screen: bogus-mail-host-in-debian-changelog Eric Gillespie, Jr. <epg@debian.org> (for version 3.9.10-0.1) [usr/share/doc/screen/changelog.Debian.gz:*]
 
 # On purpose, documentation on national encoding
-screen: national-encoding usr/share/doc/screen/terminfo/8bits
+screen: national-encoding [usr/share/doc/screen/terminfo/8bits]

@@ -2,6 +2,7 @@ screen (4.9.0-2) UNRELEASED; urgency=medium
 
   * Add patch to fix bash example in man page. (LP: #1986839) Thanks to
     Tired Sysadmin on Launchpad for the bug report and intial patch!
+  * Bracketize lintian overrides.
 
  -- Axel Beckert <abe@debian.org>  Tue, 23 Aug 2022 18:37:39 +0200
 
