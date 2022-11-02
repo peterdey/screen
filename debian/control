@@ -18,7 +18,8 @@ Rules-Requires-Root: binary-targets
 Package: screen
 Architecture: any
 Depends: ${misc:Depends},
-         ${shlibs:Depends}
+         ${shlibs:Depends},
+         debianutils (>= 5.3-1~)
 Suggests: byobu | screenie | iselect (>= 1.4.0-1),
           ncurses-term
 Description: terminal multiplexer with VT100/ANSI terminal emulation
