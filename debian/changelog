@@ -5,6 +5,7 @@ screen (4.9.0-3) UNRELEASED; urgency=medium
 
   [ Axel Beckert ]
   * Update Helmut's patch to use more debhelper style file installing.
+  * Drop lintian overrides for false positives fixed in Lintian.
 
  -- Axel Beckert <abe@debian.org>  Fri, 04 Nov 2022 03:14:03 +0100
 
