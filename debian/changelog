@@ -1,8 +1,12 @@
 screen (4.9.0-3) UNRELEASED; urgency=medium
 
+  [ Helmut Grohne ]
   * Update /etc/shells using dpkg triggers. (Closes: #1023318)
 
- -- Helmut Grohne <helmut@subdivi.de>  Wed, 02 Nov 2022 10:03:05 +0100
+  [ Axel Beckert ]
+  * Update Helmut's patch to use more debhelper style file installing.
+
+ -- Axel Beckert <abe@debian.org>  Fri, 04 Nov 2022 03:14:03 +0100
 
 screen (4.9.0-2) unstable; urgency=medium
 

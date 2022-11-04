@@ -63,7 +63,6 @@ override_dh_auto_install:
 	rm -f $(ROOT)/usr/share/info/dir*
 	# Remove documentation from udeb
 	rm -rf $(ROOT_UDEB)/usr/share/info $(ROOT_UDEB)/usr/share/man
-	install -D -m644 debian/shells $(ROOT)/usr/share/debianutils/shells.d/screen
 
 override_dh_installinit:
 	dh_installinit --no-start --init-script=screen-cleanup
