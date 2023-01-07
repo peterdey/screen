@@ -22,7 +22,7 @@ Copyright: 1996      Ian Murdock <imurdock@debian.org>
            2001-2003 Adam Lazur <zal@debian.org>
            2007-2009 Jan Christoph Nordholz <hesso@pool.math.tu-berlin.de>
            2011      Brian Kroth <bpkroth@gmail.com>
-           2011-2022 Axel Beckert <abe@debian.org>
+           2011-2023 Axel Beckert <abe@debian.org>
 License: GPL-3+
 Comment: It is assumed that the Debian packaging is licensed under the
  same terms as the upstream project unless stated otherwise.

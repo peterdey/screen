@@ -12,6 +12,7 @@ screen (4.9.0-4) UNRELEASED; urgency=medium
 
   [ Axel Beckert ]
   * Declare compliance with Debian Policy 4.6.2. (No changes needed.)
+  * Bump packaging copyright years in debian/control. Thanks Lintian!
 
  -- Axel Beckert <abe@debian.org>  Thu, 05 Jan 2023 02:07:58 +0100
 
