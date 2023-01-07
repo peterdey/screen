@@ -10,6 +10,9 @@ screen (4.9.0-4) UNRELEASED; urgency=medium
     mode and cursor-style manipulation in Screen v4 as well. (Closes:
     #1019576)
 
+  [ Axel Beckert ]
+  * Declare compliance with Debian Policy 4.6.2. (No changes needed.)
+
  -- Axel Beckert <abe@debian.org>  Thu, 05 Jan 2023 02:07:58 +0100
 
 screen (4.9.0-3) unstable; urgency=medium
