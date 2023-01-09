@@ -1,4 +1,4 @@
-screen (4.9.0-4) UNRELEASED; urgency=medium
+screen (4.9.0-4) unstable; urgency=medium
 
   [ Aurelien Jarno ]
   * Add patch to replace hardcoded Unicode wide character list with a
@@ -16,7 +16,7 @@ screen (4.9.0-4) UNRELEASED; urgency=medium
   * Declare 60-screen-4.2.1-debian4.1.0-compatibility.patch as
     debian-specific.
 
- -- Axel Beckert <abe@debian.org>  Thu, 05 Jan 2023 02:07:58 +0100
+ -- Axel Beckert <abe@debian.org>  Mon, 09 Jan 2023 04:56:37 +0100
 
 screen (4.9.0-3) unstable; urgency=medium
 
