@@ -1,4 +1,4 @@
-screen (4.9.1-1) UNRELEASED; urgency=medium
+screen (4.9.1-1) unstable; urgency=low
 
   * Update upstream's PGP keys to sport the currently published keys.
   * New upstream bugfix release 4.9.1.
@@ -10,7 +10,7 @@ screen (4.9.1-1) UNRELEASED; urgency=medium
       failed query messages when running setuid or setgid.
     + Multiple Unicode/UTF-8 fixes.
 
- -- Axel Beckert <abe@debian.org>  Wed, 06 Sep 2023 23:01:49 +0200
+ -- Axel Beckert <abe@debian.org>  Thu, 07 Sep 2023 00:10:56 +0200
 
 screen (4.9.0-4) unstable; urgency=medium
 
