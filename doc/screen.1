@@ -1,5 +1,5 @@
 .\" vi:set wm=5
-.TH SCREEN 1 "2022 Jan 30" "GNU Screen 4.9.0"
+.TH SCREEN 1 "2023 Aug 20" "GNU Screen 4.9.1"
 .
 .
 .SH NAME
@@ -2595,7 +2595,7 @@ regions. This arrangement is restored when a \fIscreen\fP session
 is reattached or switched back from a different layout. If the
 session ends or the \fIscreen\fP process dies, the layout
 arrangements are lost. The \fBlayout dump\fP command should help
-in this siutation. If a number
+in this situation. If a number
 or title is supplied, \fIscreen\fP will remember the arrangement of
 that particular layout. Without any options, \fIscreen\fP will
 remember the current layout.
@@ -2607,7 +2607,7 @@ Saving your regions can be done automatically by using the
 .BR "layout autosave [ on | off]"
 .RS 0
 .PP
-Change or display the status of automatcally saving layouts. The
+Change or display the status of automatically saving layouts. The
 default is \fBon\fP, meaning when \fIscreen\fP is detached or
 changed to a different layout, the arrangement of regions and windows
 will be remembered at the time of change and restored upon return.
@@ -2650,8 +2650,8 @@ the \fBstartup_message\fP command.
 .RS 0
 .PP
 Lock this display.
-Call a screenlock program (/local/bin/lck or /usr/bin/lock or a builtin if no
-other is available). Screen does not accept any command keys until this program
+Call a screenlock program.
+Screen does not accept any command keys until this program
 terminates. Meanwhile processes in the windows may continue, as the windows 
 are in the `detached' state. The screenlock program may be changed through the
 environment variable $LOCKPRG (which must be set in the shell from which 
@@ -3024,7 +3024,7 @@ This should normally be a command like \*Qlpr\*U or
 .B printcmd
 without a command displays the current setting.
 The ansi sequence
-.B "ESC \e"
+.BR "ESC [ 4 i"
 ends printing and closes the pipe.
 .PP
 Warning: Be careful with this command! If other user have write
@@ -3257,8 +3257,9 @@ The parameter is optional and if omitted, you get prompted for an identifier.
 When a new window is established, the first available number
 is assigned to this window.
 Thus, the first window can be activated by \*Qselect 0\*U.
-The number of windows is limited at compile-time by the MAXWIN
-configuration parameter (which defaults to 40).
+The number of windows is set by the MAXWIN
+configuration parameter (which defaults to 100),
+but it can be changed by using `maxwin' command.
 There are two special WindowIDs, \*Q\-\*U selects the
 internal blank window and \*Q.\*U selects the current window. The
 latter is useful if used with screen's \*Q\-X\*U option.
@@ -3306,7 +3307,7 @@ This is useful if you'd like to run a tty-enhancer which is expecting to
 execute the program specified in $SHELL. 
 If the command begins with a '\-' character, the shell will be started as a
 login-shell. Typical shells do only minimal initialization when not started as a login-shell.
-E.g. Bash will not read your \*Q~/.bashrc\*U unless it is a login-shell.
+E.g. Bash will not read your \*Q~/.bash_profile\*U unless it is a login-shell.
 .RE
 .TP
 .B "shelltitle \fItitle\fP"
@@ -3970,6 +3971,12 @@ in the notation used by stty(1):
 Usually 300, 1200, 9600 or 19200. This affects transmission as well as receive speed.
 .IP "cs8 or cs7"
 Specify the transmission of eight (or seven) bits per byte.
+.IP "cstopb or \-cstopb"
+Specify two stop bits per character (one with '-')
+.IP "parenb or \-parenb"
+Generate parity bit in output and expect parity bit in input
+.IP "parodd or \-parodd"
+Set odd parity (or even parity with '-')
 .IP "ixon or \-ixon"
 Enables (or disables) software flow-control (CTRL-S/CTRL-Q) for sending data.
 .IP "ixoff or \-ixoff"
@@ -5245,7 +5252,7 @@ and Alexander Naumov <alexander_naumov@opensuse.org>.
 
 .SH COPYLEFT
 .nf
-Copyright (c) 2018-2022
+Copyright (c) 2018-2023
 	Alexander Naumov <alexander_naumov@opensuse.org>
 	Amadeusz Slawinski <amade@asmblr.net>
 Copyright (c) 2015-2017
@@ -5284,6 +5291,8 @@ Free Software Foundation, Inc.,
 
 .SH CONTRIBUTORS
 .nf
+Vincent Lefevre <vincent@vinc17.net>,
+Carl Drougge <bearded@longhaired.org>,
 Maarten ter Huurne <maarten@treewalker.org>,
 Jussi Kukkonen <jussi.kukkonen@intel.com>,
 Eric S. Raymond <esr@thyrsus.com>,
