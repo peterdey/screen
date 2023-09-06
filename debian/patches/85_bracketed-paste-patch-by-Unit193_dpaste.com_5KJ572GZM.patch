@@ -39,8 +39,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  window.h  |    2 ++
  7 files changed, 100 insertions(+)
 
---- a/ansi.c	2022-09-03 21:07:05.736418077 -0400
-+++ b/ansi.c	2022-09-03 21:07:05.728418022 -0400
+--- a/ansi.c
++++ b/ansi.c
 @@ -194,6 +194,8 @@
    p->w_origin = 0;
    p->w_insert = 0;
@@ -74,9 +74,9 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  	    }
  	}
        break;
---- a/display.c	2022-09-03 21:07:05.736418077 -0400
-+++ b/display.c	2022-09-03 21:07:05.732418049 -0400
-@@ -130,6 +130,8 @@
+--- a/display.c
++++ b/display.c
+@@ -131,6 +131,8 @@
  int defobuflimit = OBUF_MAX;
  int defnonblock = -1;
  int defmousetrack = 0;
@@ -85,7 +85,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  #ifdef AUTO_NUKE
  int defautonuke = 0;
  #endif
-@@ -192,6 +194,8 @@
+@@ -193,6 +195,8 @@
    LCursorkeysMode(flayer, 0);
    LCursorVisibility(flayer, 0);
    LMouseMode(flayer, 0);
@@ -94,7 +94,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
    LSetRendition(flayer, &mchar_null);
    LSetFlow(flayer, nwin_default.flowflag & FLOW_NOW);
  }
-@@ -323,6 +327,8 @@
+@@ -324,6 +328,8 @@
    D_user = *u;
    D_processinput = ProcessInput;
    D_mousetrack = defmousetrack;
@@ -103,7 +103,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
    return display;
  }
  
-@@ -497,6 +503,8 @@
+@@ -498,6 +504,8 @@
  	D_mousetrack = 0;
        MouseMode(0);
        ExtMouseMode(0);
@@ -112,7 +112,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
        SetRendition(&mchar_null);
        SetFlow(FLOW_NOW);
  #ifdef MAPKEYS
-@@ -871,6 +879,42 @@
+@@ -872,6 +880,42 @@
      }
  }
  
@@ -155,7 +155,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  static int StrCost;
  
  /* ARGSUSED */
-@@ -1297,6 +1341,8 @@
+@@ -1298,6 +1342,8 @@
    CursorVisibility(0);
    MouseMode(0);
    ExtMouseMode(0);
@@ -164,7 +164,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
    SetRendition(&mchar_null);
    SetFlow(FLOW_NOW);
  
-@@ -3198,6 +3244,8 @@
+@@ -3199,6 +3245,8 @@
    int oldcurvis = D_curvis;
    int oldmouse = D_mouse;
    int oldextmouse = D_extmouse;
@@ -173,7 +173,7 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  
    oldrend = D_rend;
    len = D_obufp - D_obuf;
-@@ -3261,6 +3309,8 @@
+@@ -3262,6 +3310,8 @@
    CursorVisibility(oldcurvis);
    MouseMode(oldmouse);
    ExtMouseMode(oldextmouse);
@@ -182,8 +182,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
    if (D_CWS)
      {
        debug("ResizeDisplay: using WS\n");
---- a/display.h	2022-09-03 21:07:05.736418077 -0400
-+++ b/display.h	2022-09-03 21:07:05.732418049 -0400
+--- a/display.h
++++ b/display.h
 @@ -111,6 +111,8 @@
    struct mouse_parse d_mouse_parse;		/* state of mouse code parsing */
    int	d_mousetrack;		/* set when user wants to use mouse even when the window
@@ -202,8 +202,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  #define D_canvas	DISPLAY(d_canvas)
  #define D_cvlist	DISPLAY(d_cvlist)
  #define D_layout	DISPLAY(d_layout)
---- a/extern.h	2022-09-03 21:07:05.736418077 -0400
-+++ b/extern.h	2022-09-03 21:07:05.732418049 -0400
+--- a/extern.h
++++ b/extern.h
 @@ -291,6 +291,8 @@
  extern void  CursorVisibility __P((int));
  extern void  MouseMode __P((int));
@@ -222,8 +222,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  #if defined(USEVARARGS)
  extern void  LMsg __P((int, const char *, ...)) __attribute__((format(printf, 2, 3)));
  #else
---- a/layer.c	2022-09-03 21:07:05.736418077 -0400
-+++ b/layer.c	2022-09-03 21:07:05.732418049 -0400
+--- a/layer.c
++++ b/layer.c
 @@ -840,6 +840,32 @@
    }
  }
@@ -257,8 +257,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
  void LClearAll(struct layer *l, int uself)
  {
    LClearArea(l, 0, 0, l->l_width - 1, l->l_height - 1, 0, uself);
---- a/window.c	2022-09-03 21:07:05.736418077 -0400
-+++ b/window.c	2022-09-03 21:07:05.732418049 -0400
+--- a/window.c
++++ b/window.c
 @@ -509,6 +509,8 @@
        CursorVisibility(fore->w_curinv ? -1 : fore->w_curvvis);
        MouseMode(fore->w_mouse);
@@ -268,8 +268,8 @@ https://lists.gnu.org/archive/html/screen-devel/2013-03/msg00000.html
      }
  }
  
---- a/window.h	2022-09-03 21:07:05.736418077 -0400
-+++ b/window.h	2022-09-03 21:07:05.732418049 -0400
+--- a/window.h
++++ b/window.h
 @@ -241,6 +241,8 @@
  #endif
    int    w_mouse;		/* mouse mode 0,9,1000 */

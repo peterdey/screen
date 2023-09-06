@@ -6,8 +6,8 @@ Bug-Debian: https://bugs.debian.org/1027733
 Forwarded: no
  (It is currently unclear if this patch is suitable for upstream usage.)
 
---- screen-4.9.0.orig/encoding.c
-+++ screen-4.9.0/encoding.c
+--- a/encoding.c
++++ b/encoding.c
 @@ -22,6 +22,7 @@
   */
  
@@ -16,7 +16,7 @@ Forwarded: no
  
  #include "config.h"
  #include "screen.h"
-@@ -1145,127 +1146,10 @@ int c;
+@@ -1142,127 +1143,10 @@
      {0xF0000, 0xFFFFD},
      {0x100000, 0x10FFFD},
    };

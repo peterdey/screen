@@ -49,7 +49,7 @@ Forwarded: not-needed
  The option \*Q\-n\*U may be used to suppress the line feed.
  See also \*Qsleep\*U.
  Echo is also useful for online checking of environment variables.
-@@ -5205,14 +5205,14 @@
+@@ -5212,14 +5212,14 @@
  .I screen
  distribution package for private and global initialization files.
  .IP $SYSSCREENRC 
@@ -67,7 +67,7 @@ Forwarded: not-needed
  Socket directories (default)
  .IP /usr/tmp/screens/S\-<login>
  Alternate socket directories.
-@@ -5231,7 +5231,7 @@
+@@ -5238,7 +5238,7 @@
  or
  .IP /etc/termcap
  Terminal capability databases
@@ -76,7 +76,7 @@ Forwarded: not-needed
  Login records
  .IP $LOCKPRG
  Program that locks a terminal.
-@@ -5356,9 +5356,9 @@
+@@ -5365,9 +5365,9 @@
  must be installed as set-uid with owner root on most systems in order
  to be able to correctly change the owner of the tty device file for
  each window.
@@ -126,7 +126,7 @@ Forwarded: not-needed
  @item logtstamp [@var{state}]
  Configure logfile time-stamps.  @xref{Log}.
  @item mapdefault
-@@ -2405,7 +2405,7 @@
+@@ -2411,7 +2411,7 @@
  * Naming Windows::		Control the name of the window
  * Console::			See the host's console messages
  * Kill::                        Destroy an unwanted window
@@ -135,7 +135,7 @@ Forwarded: not-needed
  * Mode::                        Control the file mode of the pty
  * Monitor::                     Watch for activity or inactivity in a window
  * Windows::			List the active windows
-@@ -2614,7 +2614,7 @@
+@@ -2620,7 +2620,7 @@
  @kindex L
  @deffn Command login [state]
  (@kbd{C-a L})@*
@@ -144,7 +144,7 @@ Forwarded: not-needed
  This controls whether or not the window is @dfn{logged in}.  In addition
  to this toggle, it is convenient to have ``log in'' and ``log out''
  keys.  For instance, @code{bind I login on} and @code{bind O 
-@@ -5805,17 +5805,17 @@
+@@ -5811,17 +5811,17 @@
  global initialization files.
  
  @item @code{$SYSSCREENRC}
@@ -165,7 +165,7 @@ Forwarded: not-needed
  Socket directories (default)
  
  @item /usr/tmp/screens/S-@var{login}
-@@ -5838,7 +5838,7 @@
+@@ -5844,7 +5844,7 @@
  @itemx /etc/termcap
  Terminal capability databases
  
@@ -174,7 +174,7 @@ Forwarded: not-needed
  Login records
  
  @item @code{$LOCKPRG}
-@@ -5950,10 +5950,10 @@
+@@ -5956,10 +5956,10 @@
  in order to be able to
  correctly change the owner of the tty device file for each window.
  Special permission may also be required to write the file
@@ -187,7 +187,7 @@ Forwarded: not-needed
  with SIGKILL.  This will cause some programs (like "w" or "rwho") to
  advertise that a user is logged on who really isn't.
  
-@@ -6033,7 +6033,7 @@
+@@ -6039,7 +6039,7 @@
  @cindex socket directory
  
  The socket directory defaults either to @file{$HOME/.screen} or simply to 

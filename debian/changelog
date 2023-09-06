@@ -1,6 +1,14 @@
-screen (4.9.0-5) UNRELEASED; urgency=medium
+screen (4.9.1-1) UNRELEASED; urgency=medium
 
   * Update upstream's PGP keys to sport the currently published keys.
+  * New upstream bugfix release 4.9.1.
+    + Refresh patches where needed.
+    + Drop 90_fix_man_page_bash_example.patch, applied upstream.
+    + Supports stop/parity bits on serial port. (Closes: #492741)
+    + Avoid zombies after shell exit. (Closes: #991715)
+    + [CVE-2023-24626] Fixes missing signal sending permission check on
+      failed query messages when running setuid or setgid.
+    + Multiple Unicode/UTF-8 fixes.
 
  -- Axel Beckert <abe@debian.org>  Wed, 06 Sep 2023 23:01:49 +0200
 
