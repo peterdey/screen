@@ -1,3 +1,13 @@
+screen (4.9.1-2) unstable; urgency=medium
+
+  * Team upload (debian/ namespace).
+  * 63-add-utempter-switch: fix variable name
+  * Stop building with utempter
+  * Disable utmp writing (Closes: #1104514)
+  * Update ptymode to 0600 in line with rest of the system
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sat, 10 May 2025 22:28:23 +0200
+
 screen (4.9.1-1) unstable; urgency=low
 
   * Update upstream's PGP keys to sport the currently published keys.
