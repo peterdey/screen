@@ -10,7 +10,7 @@ Bug-Debian: https://bugs.debian.org/819781
  [int x = DEAD_PROCESS; pututline((struct utmp *)0); getutent();], AC_DEFINE(GETUTENT), LIBS="$olibs")
  )
 +AC_ARG_ENABLE(utempter, [  --enable-utempter       enable utempter support])
-+if test "$enable_pam" = "yes"; then
++if test "$enable_utempter" = "yes"; then
  AC_CHECKING(ut_host)
  AC_TRY_COMPILE([
  #include <time.h>
