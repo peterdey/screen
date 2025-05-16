@@ -16,3 +16,4 @@
 82_session_creation_core.patch
 85_bracketed-paste-patch-by-Unit193_dpaste.com_5KJ572GZM.patch
 fix-CVE-2025-46802-attacher.c-prevent-temporary-0666.patch
+fix-CVE-2025-46804-avoid-file-existence-test-informa.patch
